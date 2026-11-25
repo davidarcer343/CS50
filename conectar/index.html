@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conectar — Mi espacio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2a2a2f; --ink-2:#4a4a52; --muted:#6c6c76; --soft:#9a9aa5;
+  --line:rgba(30,30,60,.08);
+  --card:rgba(255,255,255,.74); --card-solid:#fff;
+  --dark:#2b2b30; --blue:#2f6bf0; --blue-2:#1c4fd6; --blue-soft:#8db6f7;
+  --pink:#fbe6ec; --violet:#8f87c9;
+  --r-lg:26px; --r:20px; --r-sm:14px;
+  --shadow:0 1px 2px rgba(20,20,50,.04),0 10px 30px rgba(40,40,100,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 600px at 15% -10%,#e4e9fb 0%,transparent 60%),
+    radial-gradient(900px 600px at 105% 25%,#f7e5ef 0%,transparent 60%),
+    radial-gradient(1000px 700px at 50% 110%,#e1e6fa 0%,transparent 60%),
+    #edf0f8;
+  background-attachment:fixed;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- layout ---------- */
+.app{display:grid;grid-template-columns:270px minmax(0,1fr) 360px;gap:28px;padding:22px 26px;max-width:1560px;margin:0 auto}
+.app.wide{grid-template-columns:270px minmax(0,1fr)}
+.sidebar{position:sticky;top:22px;height:calc(100vh - 44px);display:flex;flex-direction:column;
+  background:rgba(255,255,255,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.85);border-radius:var(--r-lg);padding:22px 16px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 26px}
+.brand b{display:block;font-size:20px;font-weight:700;letter-spacing:-.01em;color:#3a3a40}
+.brand small{display:block;font-size:9.5px;letter-spacing:.32em;color:#6b6b74;font-weight:600;margin-top:1px}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;text-decoration:none;color:#3d3d44;font-weight:500;font-size:15.5px;transition:background .15s,color .15s}
+.nav a:hover{background:rgba(255,255,255,.7)}
+.nav a.active{background:var(--dark);color:#fff;box-shadow:0 6px 18px rgba(30,30,40,.22)}
+.nav a .badge{margin-left:auto;font-size:11px;font-weight:700;background:var(--blue);color:#fff;border-radius:999px;padding:2px 7px}
+.nav a.active .badge{background:#fff;color:var(--dark)}
+.side-foot{margin-top:auto;padding:0 8px}
+.me{display:flex;align-items:center;gap:12px;padding:10px 4px}
+.me b{display:block;font-size:15px;font-weight:600;color:#3a3a40}
+.me small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;flex:none;letter-spacing:.02em}
+.side-actions{display:flex;justify-content:space-between;padding:8px 6px 0;color:#6a6a74}
+.icon-btn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#5f5f69;position:relative}
+.icon-btn:hover{background:rgba(255,255,255,.8)}
+.dot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#ef4b6c;border:2px solid #fff}
+
+.main{min-width:0;padding-top:12px}
+.date{color:#7a7a84;font-size:15px;margin:0 0 4px}
+h1.greet{font-size:42px;line-height:1.1;letter-spacing:-.025em;margin:0 0 26px;color:#4a4a50;font-weight:700}
+h1.page{font-size:36px;line-height:1.1;letter-spacing:-.025em;margin:0 0 8px;color:#3f3f45;font-weight:700}
+.lead{color:var(--muted);margin:0 0 24px;font-size:15.5px;max-width:720px;line-height:1.5}
+
+.card{background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:var(--r-lg);padding:24px 26px;box-shadow:var(--shadow);margin-bottom:22px}
+.card h3{margin:0 0 6px;font-size:19px;font-weight:700;letter-spacing:-.01em;color:#34343a}
+.card p.sub{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+.row{display:flex;align-items:center;gap:12px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.link{color:var(--blue);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.link:hover{text-decoration:underline}
+
+/* join code */
+.join{display:flex;gap:14px;margin-top:16px;align-items:center}
+.join input{flex:1;min-width:0;height:54px;border-radius:999px;border:1px solid rgba(30,30,60,.12);background:rgba(255,255,255,.55);padding:0 22px;font-size:16px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:#3a3a42;outline:none}
+.join input::placeholder{color:#a3a3ad;letter-spacing:.3em}
+.join input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(47,107,240,.12)}
+.btn{height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,background .15s,opacity .15s;text-decoration:none;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(47,107,240,.28)}
+.btn-blue:disabled{background:var(--blue-soft);box-shadow:none;cursor:default}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-ghost{background:rgba(255,255,255,.8);border:1px solid var(--line);color:var(--ink-2)}
+.btn-ghost:hover{background:#fff}
+.btn-ok{background:#e7f6ee;color:#17824a}
+.err{color:#d23a57;font-size:13.5px;margin:10px 4px 0;min-height:1em}
+.linked{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border-radius:18px;background:rgba(47,107,240,.07)}
+.uni-logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#2f6bf0,#7b6cf0);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+
+/* chips */
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 18px}
+.chip{height:46px;padding:0 22px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);font-weight:600;color:#3c3c44;font-size:15px}
+.chip:hover{background:#fff}
+.chip.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+
+/* feed */
+.feed{display:grid;gap:20px}
+.post{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:330px;display:flex;align-items:flex-end;box-shadow:var(--shadow);color:#fff}
+.post .art{position:absolute;inset:0}
+.post .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(20,18,35,.72))}
+.post .body{position:relative;padding:24px 26px;width:100%}
+.post .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);padding:6px 11px;border-radius:999px;margin-bottom:10px}
+.post h4{margin:0 0 6px;font-size:22px;letter-spacing:-.01em;line-height:1.25}
+.post .meta{font-size:14px;opacity:.85}
+.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.28);backdrop-filter:blur(10px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.5)}
+.post .actions{display:flex;gap:10px;margin-top:14px}
+.post .actions button{height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);color:#fff;font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.post .actions button.on{background:#fff;color:var(--ink)}
+
+/* right column */
+.right{display:flex;flex-direction:column;gap:22px;position:sticky;top:22px;align-self:start}
+.right .card{margin:0}
+.goal{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:2px 2px 16px}
+.goal span{font-weight:700;color:#55555d;font-size:15px}
+.goal b{font-weight:600;color:#3a3a42;font-size:16px;line-height:1.35}
+.about{background:linear-gradient(90deg,#fbe3ea,#f6e9f6);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.45;color:#45454c;margin-bottom:16px}
+.about b{font-weight:700;color:#36363c}
+.btn-assist{width:100%;height:62px;border-radius:18px;background:var(--dark);color:#fff;font-weight:700;font-size:17.5px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 10px 22px rgba(30,30,40,.22)}
+.assist{background:linear-gradient(140deg,#3d7df5 0%,#2a62e8 45%,#1d4fd6 100%);color:#fff;border-radius:var(--r-lg);padding:24px 22px;box-shadow:0 14px 34px rgba(37,90,230,.3)}
+.assist h3{color:#fff;margin:0 0 10px;font-size:21px;display:flex;align-items:center;gap:10px}
+.assist p{margin:0 0 18px;font-size:15px;line-height:1.5;opacity:.92}
+.ask{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 6px 6px 20px}
+.ask input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font-size:15.5px;height:40px}
+.ask input::placeholder{color:rgba(255,255,255,.78)}
+.ask button{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center}
+.mini-people{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.mini{display:flex;align-items:center;gap:12px}
+.mini .avatar{width:38px;height:38px;font-size:13px}
+.mini b{font-size:14.5px;display:block}
+.mini small{font-size:12.5px;color:var(--muted)}
+.mini button{margin-left:auto}
+.btn-sm{height:32px;padding:0 13px;font-size:13px}
+
+/* internships */
+.intern-list{display:grid;gap:12px;margin-top:16px}
+.intern{display:flex;gap:16px;align-items:center;padding:16px;border-radius:18px;background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.intern .logo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;color:#fff}
+.intern b{display:block;font-size:16px}
+.intern .m{font-size:13.5px;color:var(--muted);margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.intern .m span{display:inline-flex;align-items:center;gap:4px}
+.intern .m svg.i{width:14px;height:14px}
+.intern .cta{margin-left:auto;display:flex;gap:8px;align-items:center;flex:none}
+.open-pill{font-size:12px;font-weight:700;color:#17824a;background:#e7f6ee;padding:4px 9px;border-radius:999px}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+select.sel{height:46px;border-radius:999px;border:1px solid rgba(30,30,60,.12);background:#fff;padding:0 18px;font-weight:600;outline:none}
+
+/* groups */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.group{padding:20px;border-radius:22px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.group .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.group b{font-size:16.5px}
+.group p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.group .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px;font-size:13px;color:var(--muted)}
+.role{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:#efeafd;color:#5b46c9}
+
+/* path */
+.path{position:relative;padding-left:34px}
+.path::before{content:"";position:absolute;left:14px;top:10px;bottom:10px;width:2px;background:linear-gradient(#2f6bf0,#b9b5e8 55%,#dedfe8)}
+.step{position:relative;margin-bottom:18px}
+.step .node{position:absolute;left:-34px;top:20px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #d4d5e0;color:#9a9aa5;font-weight:700;font-size:13px}
+.step.done .node{background:var(--blue);border-color:var(--blue);color:#fff}
+.step.now .node{background:var(--dark);border-color:var(--dark);color:#fff;box-shadow:0 0 0 6px rgba(43,43,48,.12)}
+.step .card{margin:0}
+.step .kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.step.now .kicker{color:var(--blue)}
+.progress{height:10px;background:rgba(30,30,60,.08);border-radius:999px;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#2f6bf0,#7b6cf0);border-radius:999px}
+
+/* community */
+.person{padding:20px;border-radius:22px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.person .top{display:flex;gap:12px;align-items:center}
+.person b{font-size:15.5px;display:block}
+.person small{color:var(--muted);font-size:13px}
+.person p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.45}
+.same{font-size:11.5px;font-weight:700;color:#b0306a;background:#fde7ef;padding:3px 8px;border-radius:999px;align-self:flex-start}
+.search{height:48px;border-radius:999px;border:1px solid rgba(30,30,60,.12);background:rgba(255,255,255,.8);padding:0 20px;min-width:0;flex:1;outline:none;font-size:15px}
+.search:focus{border-color:var(--blue);background:#fff}
+
+/* chat */
+.chat{display:flex;flex-direction:column;height:calc(100vh - 190px);min-height:460px;padding:0;overflow:hidden}
+.msgs{flex:1;overflow:auto;padding:24px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:78%;padding:13px 16px;border-radius:18px;font-size:15px;line-height:1.5;white-space:pre-line}
+.msg.bot{background:#fff;border:1px solid var(--line);border-top-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--blue);color:#fff;border-top-right-radius:6px;align-self:flex-end}
+.chat-in{border-top:1px solid var(--line);padding:14px;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.6)}
+.chat-in input{flex:1;height:48px;border-radius:999px;border:1px solid rgba(30,30,60,.12);padding:0 20px;outline:none;background:#fff}
+.quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 24px 14px}
+.quick button{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:500}
+
+/* profile */
+.profile-head{display:flex;gap:20px;align-items:center}
+.profile-head .avatar{width:84px;height:84px;font-size:26px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+.kv div{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.kv small{display:block;color:var(--soft);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.kv b{display:block;margin-top:4px;font-size:15.5px}
+
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(25,25,40,.35);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:50;padding:16px}
+.modal{background:#fff;border-radius:28px;padding:28px;width:min(520px,100%);box-shadow:0 30px 80px rgba(20,20,50,.3);max-height:calc(100vh - 32px);overflow:auto}
+.modal h3{margin:10px 0 6px;font-size:22px}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.field label{font-size:13px;font-weight:600;color:var(--ink-2)}
+.field input,.field select{height:48px;border-radius:14px;border:1px solid rgba(30,30,60,.14);padding:0 14px;outline:none;background:#fff}
+.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,107,240,.12)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--dark);color:#fff;padding:13px 20px;border-radius:999px;font-weight:600;font-size:14.5px;opacity:0;transition:.25s;z-index:60;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{color:var(--muted);font-size:15px;margin:14px 0 0;line-height:1.5}
+.section-title{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:26px 0 12px}
+.mobile-top{display:none}
+
+/* responsive */
+@media (max-width:1240px){
+  .app{grid-template-columns:240px minmax(0,1fr)}
+  .right{position:static;grid-column:2}
+}
+@media (max-width:820px){
+  .app,.app.wide{grid-template-columns:1fr;padding:12px 16px 96px;gap:18px}
+  .right{grid-column:1}
+  .sidebar{position:fixed;top:auto;bottom:10px;left:10px;right:10px;height:auto;padding:6px;z-index:40;border-radius:22px;flex-direction:row;background:rgba(255,255,255,.9)}
+  .brand,.side-foot{display:none}
+  .nav{flex-direction:row;width:100%;justify-content:space-between;gap:2px}
+  .nav a{flex:1;flex-direction:column;gap:3px;padding:8px 2px;font-size:10.5px;border-radius:14px;text-align:center}
+  .nav a .badge{display:none}
+  .mobile-top{display:flex;align-items:center;justify-content:space-between;padding:4px 0}
+  h1.greet{font-size:32px}
+  h1.page{font-size:28px}
+  .card{padding:20px}
+  .join{flex-direction:column;align-items:stretch}
+  .join input{flex:none}
+  .grid2,.grid3,.kv{grid-template-columns:1fr}
+  .intern{flex-wrap:wrap}
+  .intern .cta{margin-left:0;width:100%}
+  .intern .cta .btn{flex:1}
+  .chip{height:40px;padding:0 16px;font-size:14px}
+  .msg{max-width:90%}
+  .chat{height:calc(100vh - 230px)}
+  .two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== Iconos ================== */
+const P = {
+  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  compass:'<circle cx="12" cy="12" r="9.5"/><path d="m15.5 8.5-2.1 4.9-4.9 2.1 2.1-4.9z"/>',
+  sparkle:'<path d="M10 3.5 11.7 8.3 16.5 10l-4.8 1.7L10 16.5l-1.7-4.8L3.5 10l4.8-1.7z"/><path d="M18 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M18 2.5v4M16 4.5h4"/>',
+  users:'<path d="M16 20v-1.5a4 4 0 0 0-4-4H6.5a4 4 0 0 0-4 4V20"/><circle cx="9.2" cy="7.5" r="3.6"/><path d="M21.5 20v-1.5a4 4 0 0 0-3-3.85M15.5 3.9a3.6 3.6 0 0 1 0 7.2"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21v-1a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v1"/>',
+  brief:'<rect x="2.5" y="7" width="19" height="13.5" rx="2.5"/><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M2.5 12.5h19"/>',
+  cap:'<path d="M22 9.5 12 4.5 2 9.5l10 5z"/><path d="M6 11.6v4.9c3.3 2.8 8.7 2.8 12 0v-4.9M22 9.5v5"/>',
+  bell:'<path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5"/><path d="M10.3 20.5a2 2 0 0 0 3.4 0"/>',
+  out:'<path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M9 16.5 4.5 12 9 7.5M4.5 12H15"/>',
+  up:'<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>',
+  ext:'<path d="M14 4h6v6M10 14 20 4M18 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V8a1.5 1.5 0 0 1 1.5-1.5H11"/>',
+  pin:'<path d="M19 10c0 5.5-7 11-7 11s-7-5.5-7-11a7 7 0 0 1 14 0z"/><circle cx="12" cy="10" r="2.5"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  check:'<path d="M20 6.5 9 17.5l-5-5"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  play:'<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>',
+  heart:'<path d="M20.4 5.6a5 5 0 0 0-7.1 0L12 6.9l-1.3-1.3a5 5 0 0 0-7.1 7.1L12 21l8.4-8.3a5 5 0 0 0 0-7.1z"/>',
+  bookmark:'<path d="M18 21 12 17 6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/>',
+  send:'<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
+  flag:'<path d="M4 21V4m0 0h12l-2 4 2 4H4"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+  pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  chart:'<path d="M3 21h18M6 17V11M11 17V6M16 17v-8M21 17v-4"/>',
+  brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>'
+};
+const ic = (n, s) => `<svg class="i" viewBox="0 0 24 24" ${s?`style="width:${s}px;height:${s}px"`:''}>${P[n]}</svg>`;
+const LOGO = `<svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true">
+  <path d="M38 12.5A17 17 0 1 0 39.5 34" fill="none" stroke="#45454b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M24 31c6-1 11-5 14-11-1 7-5 12.5-11.5 15z" fill="#45454b"/>
+  <circle cx="39" cy="12" r="3.2" fill="#2f6bf0"/></svg>`;
+
+/* ================== Datos de demo ================== */
+const UNIVERSIDADES = {
+  QANC3B:{nombre:'Universidad EAFIT', sigla:'EA', ciudad:'Medellín'},
+  UPB26X:{nombre:'Universidad Pontificia Bolivariana', sigla:'UPB', ciudad:'Medellín'},
+  ROSA24:{nombre:'Universidad del Rosario', sigla:'UR', ciudad:'Bogotá'},
+  ANDES7:{nombre:'Universidad de los Andes', sigla:'UA', ciudad:'Bogotá'}
+};
+
+const linkFor = (p) => p.src === 'computrabajo'
+  ? `https://co.computrabajo.com/trabajo-de-${p.q.trim().replace(/\s+/g,'-')}`
+  : `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(p.q)}&location=Colombia`;
+
+const CARRERAS = {
+  'Negocios Internacionales':{
+    cat:'Negocios', icon:'globe', color:'#2f6bf0',
+    about:'Comercio y mercados globales.',
+    practica:['Agencias de carga y logística internacional','Áreas de comercio exterior de empresas exportadoras','Entidades de promoción de exportaciones','Bancos: comercio exterior y divisas','Consultoras de internacionalización','Cámaras de comercio'],
+    empleos:['Analista de comercio exterior','Coordinador/a de logística internacional','Analista de inteligencia de mercados','Ejecutivo/a de cuenta internacional','Asesor/a de internacionalización'],
+    crecimiento:['Gerente de comercio exterior','Director/a de expansión internacional','Consultor/a senior en mercados globales'],
+    requisitos:['Inglés B1 o superior','Excel intermedio','Desde 6° semestre','Convenio de práctica con tu universidad'],
+    pasantias:[
+      {rol:'Practicante de Comercio Exterior', sector:'Logística y agencias de carga', lugar:'Colombia · Híbrido', dur:'6 meses', q:'practicante comercio exterior', src:'linkedin', fuente:'LinkedIn'},
+      {rol:'Practicante de Negocios Internacionales', sector:'Exportadoras e inteligencia de mercados', lugar:'Colombia · Presencial', dur:'6 meses', q:'practicante negocios internacionales', src:'computrabajo', fuente:'Computrabajo'}
+    ]
+  },
+  'Ingeniería de Sistemas':{
+    cat:'Tecnología', icon:'code', color:'#0f9d8a',
+    about:'Software, datos y tecnología.',
+    practica:['Empresas de desarrollo de software','Equipos de TI en bancos','Startups tecnológicas','Consultoras de datos','Áreas de ciberseguridad'],
+    empleos:['Desarrollador/a de software','Analista de datos','Ingeniero/a QA','Ingeniero/a de soporte cloud'],
+    crecimiento:['Tech Lead','Arquitecto/a de software','Gerente de ingeniería'],
+    requisitos:['Git y un lenguaje (Python, JS o Java)','Inglés técnico','Portafolio en GitHub','Desde 7° semestre'],
+    pasantias:[
+      {rol:'Practicante de Desarrollo de Software', sector:'Software y tecnología', lugar:'Colombia · Remoto/Híbrido', dur:'6 meses', q:'practicante desarrollo de software', src:'linkedin', fuente:'LinkedIn'},
+      {rol:'Practicante de Análisis de Datos', sector:'Banca y consultoría', lugar:'Colombia · Híbrido', dur:'6 meses', q:'practicante analisis de datos', src:'computrabajo', fuente:'Computrabajo'}
+    ]
+  },
+  'Diseño Gráfico':{
+    cat:'Arte y diseño', icon:'pen', color:'#d9467a',
+    about:'Comunicación visual e identidad de marca.',
+    practica:['Agencias de publicidad','Estudios de branding','Equipos de marketing in-house','Editoriales y medios','Startups (diseño UI)'],
+    empleos:['Diseñador/a gráfico','Diseñador/a UI','Diseñador/a de contenido digital','Director/a de arte junior'],
+    crecimiento:['Director/a de arte','Líder de diseño de producto','Director/a creativo'],
+    requisitos:['Portafolio','Adobe CC / Figma','Desde 6° semestre'],
+    pasantias:[
+      {rol:'Practicante de Diseño Gráfico', sector:'Agencias y marketing', lugar:'Colombia · Híbrido', dur:'6 meses', q:'practicante diseno grafico', src:'computrabajo', fuente:'Computrabajo'},
+      {rol:'Practicante de Diseño UX/UI', sector:'Tecnología', lugar:'Colombia · Remoto', dur:'6 meses', q:'practicante diseño UX UI', src:'linkedin', fuente:'LinkedIn'}
+    ]
+  },
+  'Administración de Empresas':{
+    cat:'Negocios', icon:'chart', color:'#e08a16',
+    about:'Gestión, estrategia y liderazgo.',
+    practica:['Áreas financieras de grandes empresas','Gestión humana','Consultoras de estrategia','Retail y consumo masivo','Emprendimientos'],
+    empleos:['Analista financiero','Analista de proyectos','Coordinador/a de operaciones','Analista comercial'],
+    crecimiento:['Gerente de área','Director/a de operaciones','Gerente general'],
+    requisitos:['Excel intermedio','Desde 6° semestre','Convenio de práctica'],
+    pasantias:[
+      {rol:'Practicante Administrativo', sector:'Empresas de todos los sectores', lugar:'Colombia · Presencial', dur:'6 meses', q:'practicante administracion de empresas', src:'computrabajo', fuente:'Computrabajo'},
+      {rol:'Practicante de Gestión de Proyectos', sector:'Consultoría', lugar:'Colombia · Híbrido', dur:'6 meses', q:'practicante administración de empresas', src:'linkedin', fuente:'LinkedIn'}
+    ]
+  },
+  'Psicología':{
+    cat:'Comunidad', icon:'brain', color:'#7b6cf0',
+    about:'Comportamiento humano y bienestar.',
+    practica:['Gestión humana y selección','Fundaciones y ONG','Instituciones educativas','Clínicas y centros de bienestar'],
+    empleos:['Psicólogo/a organizacional','Analista de selección','Orientador/a escolar','Psicólogo/a social'],
+    crecimiento:['Líder de talento humano','Coordinador/a de bienestar','Consultor/a organizacional'],
+    requisitos:['Desde 8° semestre','Convenio de práctica','Supervisión académica'],
+    pasantias:[
+      {rol:'Practicante de Psicología Organizacional', sector:'Gestión humana', lugar:'Colombia · Presencial', dur:'6 meses', q:'practicante psicologia', src:'computrabajo', fuente:'Computrabajo'},
+      {rol:'Practicante de Selección de Personal', sector:'Recursos humanos', lugar:'Colombia · Híbrido', dur:'6 meses', q:'practicante psicología selección', src:'linkedin', fuente:'LinkedIn'}
+    ]
+  }
+};
+
+const GRUPOS = (carrera) => {
+  const c = CARRERAS[carrera] || CARRERAS['Negocios Internacionales'];
+  return [
+    {n:`Semillero de investigación · ${carrera}`, d:'Investigación aplicada con docentes. Ponencias y publicaciones estudiantiles.', rol:'Miembro', m:24, prox:'Jueves 4:00 p. m.', icon:c.icon, col:c.color},
+    {n:'Club de Modelo ONU', d:'Simulaciones de debate y diplomacia. Viaje a modelo nacional en marzo.', rol:'Delegado', m:61, prox:'Martes 6:00 p. m.', icon:'flag', col:'#0f9d8a'},
+    {n:'Red de Emprendimiento Universitario', d:'Mentorías, retos de innovación y feria de proyectos.', rol:'Miembro', m:138, prox:'Viernes 2:00 p. m.', icon:'sparkle', col:'#e08a16'},
+    {n:`Consejo estudiantil · Escuela de ${c.cat === 'Negocios' ? 'Administración' : c.cat}`, d:'Representación estudiantil ante la escuela.', rol:'Representante', m:12, prox:'Lunes 12:30 p. m.', icon:'users', col:'#7b6cf0'}
+  ];
+};
+
+const PEOPLE = [
+  {id:1,n:'Valentina Restrepo', c:'Negocios Internacionales', u:'Universidad EAFIT', s:8, t:'Buscando práctica en logística internacional. Me interesa el mercado asiático.', tipo:'Universidad'},
+  {id:2,n:'Juan Pablo Gómez', c:'Negocios Internacionales', u:'Universidad Pontificia Bolivariana', s:5, t:'Organizo un club de lectura sobre economía global.', tipo:'Universidad'},
+  {id:3,n:'Mariana Ospina', c:'Negocios Internacionales', u:'Universidad EAFIT', s:10, t:'Haciendo mi práctica en comercio exterior. ¡Pregúntame lo que quieras!', tipo:'Universidad'},
+  {id:4,n:'Camilo Arango', c:'Ingeniería de Sistemas', u:'Universidad de los Andes', s:7, t:'Backend y datos. Busco equipo para hackatones.', tipo:'Universidad'},
+  {id:5,n:'Sara Mejía', c:'Diseño Gráfico', u:'Universidad Pontificia Bolivariana', s:6, t:'Branding e ilustración. Abierta a colaborar en proyectos.', tipo:'Universidad'},
+  {id:6,n:'Daniel Vélez', c:'Administración de Empresas', u:'Universidad del Rosario', s:9, t:'Emprendo en moda sostenible.', tipo:'Universidad'},
+  {id:7,n:'Laura Cardona', c:'Psicología', u:'Universidad EAFIT', s:4, t:'Me interesa la psicología organizacional y el bienestar.', tipo:'Universidad'},
+  {id:8,n:'Isabella Zapata', c:'Negocios Internacionales', u:'Colegio · Grado 11', s:0, t:'Estoy decidiendo carrera. Me encantaría hablar con alguien de Negocios Internacionales.', tipo:'Colegio'},
+  {id:9,n:'Tomás Herrera', c:'Ingeniería de Sistemas', u:'Colegio · Grado 10', s:0, t:'Programo videojuegos en mis ratos libres.', tipo:'Colegio'}
+];
+
+const COMUNIDADES = [
+  {id:'c1', n:'Comercio Exterior Colombia', m:1240, cat:'Negocios', icon:'globe', col:'#2f6bf0'},
+  {id:'c2', n:'Primer empleo y prácticas', m:3180, cat:'Comunidad', icon:'brief', col:'#0f9d8a'},
+  {id:'c3', n:'Mujeres en Negocios', m:860, cat:'Negocios', icon:'users', col:'#d9467a'},
+  {id:'c4', n:'Data & Tech para todos', m:2010, cat:'Tecnología', icon:'code', col:'#7b6cf0'},
+  {id:'c5', n:'Creativos Medellín', m:540, cat:'Arte y diseño', icon:'pen', col:'#e08a16'},
+  {id:'c6', n:'Indecisos: ¿qué estudio?', m:4120, cat:'Comunidad', icon:'compass', col:'#45454b'}
+];
+
+const POSTS = [
+  {id:'p1', cat:'Negocios', video:true, t:'"Así conseguí mi práctica en una agencia de carga"', a:'Mariana Ospina · Negocios Internacionales', d:'3 min', bg:'linear-gradient(160deg,#a79fb8 0%,#7f7894 45%,#5d5670 100%)'},
+  {id:'p2', cat:'Tecnología', t:'Bootcamp gratuito de análisis de datos para no ingenieros', a:'Data & Tech para todos', d:'Inscripciones hasta el 5 de diciembre', bg:'linear-gradient(135deg,#1d4fd6 0%,#5b8cf7 55%,#9fd0ff 100%)'},
+  {id:'p3', cat:'Arte y diseño', t:'Convocatoria: diseña la identidad de la Semana Internacional', a:'Creativos Medellín', d:'Premio: publicación + certificado', bg:'linear-gradient(135deg,#f08aa8 0%,#c76bd9 50%,#7b6cf0 100%)'},
+  {id:'p4', cat:'Comunidad', t:'Encuentro presencial: estudiantes que sueñan con trabajar afuera', a:'Comercio Exterior Colombia', d:'Sábado 29 de noviembre · Medellín', bg:'linear-gradient(135deg,#0f9d8a 0%,#47c3a6 55%,#bfeedd 100%)'},
+  {id:'p5', cat:'Negocios', t:'5 preguntas que te harán en la entrevista de práctica', a:'Primer empleo y prácticas', d:'Lectura de 4 min', bg:'linear-gradient(135deg,#2b2b30 0%,#5a5a66 60%,#9a9aa8 100%)'}
+];
+
+/* ================== Estado ================== */
+const KEY = 'conectar-demo-v1';
+const DEFAULT_STATE = {
+  user:{name:'Santiago Orbes', carrera:'Negocios Internacionales', semestre:6, nivel:'Estudiante universitario', ciudad:'Medellín', intereses:['Comercio exterior','Logística','Idiomas']},
+  uni:null, code:'', connections:[], communities:[], applied:[], liked:[], saved:[],
+  filter:'Todo', pasCarrera:null, chat:[], peopleFilter:'Todos', q:''
+};
+let S;
+try { S = Object.assign(structuredClone(DEFAULT_STATE), JSON.parse(localStorage.getItem(KEY) || '{}')); }
+catch(e){ S = structuredClone(DEFAULT_STATE); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const initials = (n) => n.trim().split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase();
+const COLORS = ['#8f87c9','#6b8ef0','#d77a9b','#4fb39c','#e3a04a','#7a7a88','#9b6fd6'];
+const colorOf = (n) => n === S.user.name ? '#8f87c9' : COLORS[[...n].reduce((a,c)=>a+c.charCodeAt(0),0) % COLORS.length];
+const avatar = (n, size) => `<div class="avatar" style="background:${colorOf(n)};${size?`width:${size}px;height:${size}px`:''}">${esc(initials(n))}</div>`;
+const firstName = () => esc(S.user.name.split(' ')[0]);
+const carrera = () => CARRERAS[S.user.carrera] || CARRERAS['Negocios Internacionales'];
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.innerHTML = ic('check',18) + esc(msg);
+  t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ================== Fecha / saludo ================== */
+function fecha(){
+  const d = new Date();
+  const s = d.toLocaleDateString('es-CO',{weekday:'long', day:'numeric', month:'long'});
+  return s.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
+function saludo(){
+  const h = new Date().getHours();
+  return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
+}
+
+/* ================== Componentes ================== */
+function sidebar(view){
+  const items = [
+    ['parati','home','Para ti'],
+    ['camino','compass','Mi camino'],
+    ['pasantias','brief','Pasantías', S.uni ? carrera().pasantias.length : 0],
+    ['grupos','cap','Mis grupos'],
+    ['asistente','sparkle','Asistente'],
+    ['comunidad','users','Comunidad'],
+    ['perfil','user','Perfil']
+  ];
+  return `<aside class="sidebar">
+    <div class="brand">${LOGO}<div><b>Conectar</b><small>INTERNATIONAL</small></div></div>
+    <nav class="nav">${items.map(([k,i,l,b]) => `<a href="#${k}" class="${view===k?'active':''}">${ic(i)}<span>${l}</span>${b?`<span class="badge">${b}</span>`:''}</a>`).join('')}</nav>
+    <div class="side-foot">
+      <div class="me">${avatar(S.user.name)}<div><b>${esc(S.user.name)}</b><small>${esc(S.user.nivel)}</small></div></div>
+      <div class="side-actions">
+        <button class="icon-btn" title="Notificaciones" data-act="notif">${ic('bell')}${S.uni?'<span class="dot"></span>':''}</button>
+        <button class="icon-btn" title="Reiniciar demo" data-act="reset">${ic('out')}</button>
+      </div>
+    </div>
+  </aside>`;
+}
+
+function rightColumn(){
+  const c = carrera();
+  const mates = PEOPLE.filter(p => p.c === S.user.carrera && p.n !== S.user.name);
+  return `<aside class="right">
+    <div class="card">
+      <div class="goal"><span>Meta</span><b>${S.applied.length ? `Prepárate para tu entrevista de práctica` : `Revisa las pasantías de tu carrera`}</b></div>
+      <div class="about"><b>Sobre ${esc(S.user.carrera)}:</b> ${esc(c.about)}</div>
+      <button class="btn-assist" data-go="asistente">${ic('sparkle',22)} Hablar con mi asistente</button>
+    </div>
+    <div class="assist">
+      <h3>${ic('sparkle',22)} Tu asistente</h3>
+      <p>Pregúntale por carreras, universidades, tu agenda o quién más sueña lo mismo que tú.</p>
+      <form class="ask" data-form="ask"><input name="q" placeholder="¿Qué pasantías hay para mí?" autocomplete="off"><button aria-label="Enviar">${ic('up',20)}</button></form>
+    </div>
+    <div class="card">
+      <h3>Con tu misma vocación</h3>
+      ${S.uni && mates.length ? `
+        <div class="mini-people">${mates.slice(0,3).map(p => `
+          <div class="mini">${avatar(p.n)}<div><b>${esc(p.n)}</b><small>${p.s?`${p.s}° sem · `:''}${esc(p.u)}</small></div>
+          ${connectBtn(p.id,true)}</div>`).join('')}</div>
+        <a class="link" href="#comunidad">Ver comunidades</a>`
+      : `<p class="sub" style="margin:10px 0 14px">Todavía nadie más tiene tu vocación. Únete a otras comunidades para encontrar personas.</p>
+        <a class="link" href="#comunidad">Ver comunidades</a>`}
+    </div>
+  </aside>`;
+}
+
+function connectBtn(id, small){
+  const on = S.connections.includes(id);
+  return `<button class="btn ${on?'btn-ok':'btn-ghost'} ${small?'btn-sm':''}" data-connect="${id}">${on?ic('check',16)+'Conectado':'Conectar'}</button>`;
+}
+
+function internCard(p, i){
+  const c = carrera();
+  const id = `${S.user.carrera}|${i}`;
+  const applied = S.applied.includes(id);
+  return `<div class="intern">
+    <div class="logo" style="background:${c.color}">${ic('brief',22)}</div>
+    <div style="min-width:0">
+      <div class="row" style="gap:8px;flex-wrap:wrap"><b>${esc(p.rol)}</b><span class="open-pill">Abierta</span></div>
+      <div class="m"><span>${esc(p.sector)}</span><span>${ic('pin')}${esc(p.lugar)}</span><span>${ic('clock')}${esc(p.dur)}</span></div>
+    </div>
+    <div class="cta">
+      ${applied ? `<span class="btn btn-ok btn-sm">${ic('check',16)}Aplicaste</span>` : ''}
+      <a class="btn btn-blue btn-sm" href="${linkFor(p)}" target="_blank" rel="noopener" data-apply="${esc(id)}">Aplicar en ${esc(p.fuente)} ${ic('ext',15)}</a>
+    </div>
+  </div>`;
+}
+
+function internCardFor(carr, p, i){
+  const c = CARRERAS[carr];
+  const id = `${carr}|${i}`;
+  const applied = S.applied.includes(id);
+  return `<div class="intern">
+    <div class="logo" style="background:${c.color}">${ic('brief',22)}</div>
+    <div style="min-width:0">
+      <div class="row" style="gap:8px;flex-wrap:wrap"><b>${esc(p.rol)}</b><span class="open-pill">Abierta</span></div>
+      <div class="m"><span>${esc(p.sector)}</span><span>${ic('pin')}${esc(p.lugar)}</span><span>${ic('clock')}${esc(p.dur)}</span></div>
+    </div>
+    <div class="cta">
+      ${applied ? `<span class="btn btn-ok btn-sm">${ic('check',16)}Aplicaste</span>` : ''}
+      <a class="btn btn-blue btn-sm" href="${linkFor(p)}" target="_blank" rel="noopener" data-apply="${esc(id)}">Aplicar en ${esc(p.fuente)} ${ic('ext',15)}</a>
+    </div>
+  </div>`;
+}
+
+/* ================== Vistas ================== */
+function viewParaTi(){
+  const c = carrera();
+  const posts = POSTS.filter(p => S.filter === 'Todo' || p.cat === S.filter);
+  return `
+    <p class="date">${fecha()}</p>
+    <h1 class="greet">${saludo()}, ${firstName()}</h1>
+
+    <section class="card">
+      ${S.uni ? `
+        <h3>Tu universidad ya usa Conectar</h3>
+        <p class="sub">Tu universidad ve tu avance vocacional, nunca tus mensajes.</p>
+        <div class="linked"><div class="uni-logo">${esc(S.uni.sigla)}</div>
+          <div><b>${esc(S.uni.nombre)}</b><div class="sub" style="font-size:13.5px;color:var(--muted)">${esc(S.uni.ciudad)} · Código ${esc(S.code)} · ${esc(S.user.carrera)}, ${S.user.semestre}° semestre</div></div>
+          <a class="link" href="#grupos" style="margin-left:auto">Mis grupos</a></div>`
+      : `
+        <h3>¿Tu universidad usa Conectar?</h3>
+        <p class="sub">Escribe el código que te dieron para vincularte. Tu universidad verá tu avance vocacional, nunca tus mensajes.</p>
+        <form class="join" data-form="join">
+          <input name="code" maxlength="8" placeholder="EJ. QANC3B" autocomplete="off" spellcheck="false">
+          <button class="btn btn-blue" disabled>Unirme</button>
+        </form>
+        <div class="err" id="joinErr"></div>`}
+    </section>
+
+    <section class="card">
+      <div class="between"><h3>Pasantías de ${esc(S.user.carrera)}</h3><a class="link" href="#pasantias">Ver todas</a></div>
+      ${S.uni
+        ? `<div class="intern-list">${c.pasantias.map(internCard).join('')}</div>`
+        : `<p class="sub" style="margin-top:8px">Aún no hay pasantías abiertas para tu carrera. Te mostraremos las nuevas aquí.</p>`}
+    </section>
+
+    ${S.uni ? `
+    <section class="card">
+      <div class="between"><h3>Tus grupos en ${esc(S.uni.nombre)}</h3><a class="link" href="#grupos">Ver todos</a></div>
+      <div class="intern-list">${GRUPOS(S.user.carrera).slice(0,3).map(g => `
+        <div class="intern"><div class="logo" style="background:${g.col}">${ic(g.icon,22)}</div>
+          <div><b>${esc(g.n)}</b><div class="m"><span>${g.m} miembros</span><span>${ic('clock')}${esc(g.prox)}</span></div></div>
+          <div class="cta"><span class="role">${esc(g.rol)}</span></div></div>`).join('')}</div>
+    </section>` : ''}
+
+    <div class="chips">${['Todo','Tecnología','Negocios','Arte y diseño','Comunidad'].map(f => `<button class="chip ${S.filter===f?'active':''}" data-filter="${f}">${f}</button>`).join('')}</div>
+    <div class="feed">${posts.map(postCard).join('') || '<p class="empty">No hay publicaciones en esta categoría todavía.</p>'}</div>
+  `;
+}
+
+function postCard(p){
+  const liked = S.liked.includes(p.id), saved = S.saved.includes(p.id);
+  const person = p.video ? `<svg class="art" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g opacity=".7" transform="translate(170 0)"><ellipse cx="400" cy="170" rx="78" ry="94" fill="#cdb7b2"/><path d="M318 150c4-62 42-96 86-96s80 32 84 92c-16-26-44-40-84-40s-70 16-86 44z" fill="#3b3036"/>
+      <path d="M230 420c12-105 85-150 170-150s158 45 170 150z" fill="#4b4560"/></g></svg>` : '';
+  return `<article class="post" style="background:${p.bg}">
+    ${person}
+    ${p.video ? `<div class="play">${ic('play',28)}</div>` : ''}
+    <div class="shade"></div>
+    <div class="body">
+      <span class="tag">${esc(p.cat)}</span>
+      <h4>${esc(p.t)}</h4>
+      <div class="meta">${esc(p.a)} · ${esc(p.d)}</div>
+      <div class="actions">
+        <button class="${liked?'on':''}" data-like="${p.id}">${ic('heart',16)}${liked?'Te gusta':'Me gusta'}</button>
+        <button class="${saved?'on':''}" data-save="${p.id}">${ic('bookmark',16)}${saved?'Guardado':'Guardar'}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function viewPasantias(){
+  const carr = S.pasCarrera || S.user.carrera;
+  const c = CARRERAS[carr];
+  return `
+    <p class="date">Pasantías</p>
+    <h1 class="page">Pasantías que puedes encontrar estudiando ${esc(carr)}</h1>
+    <p class="lead">Elige una carrera para ver dónde suelen hacer la práctica sus estudiantes y las vacantes abiertas ahora mismo.</p>
+    <div class="row" style="margin-bottom:22px;flex-wrap:wrap">
+      <select class="sel" data-sel="pasCarrera">${Object.keys(CARRERAS).map(k => `<option ${k===carr?'selected':''}>${esc(k)}</option>`).join('')}</select>
+      ${carr!==S.user.carrera?`<span class="sub" style="color:var(--muted)">Tu carrera: ${esc(S.user.carrera)}</span>`:''}
+    </div>
+
+    <section class="card">
+      <div class="between"><h3>Abiertas ahora</h3><span class="open-pill">${c.pasantias.length} vacantes</span></div>
+      <p class="sub">Al aplicar se abre la búsqueda de vacantes reales en ${[...new Set(c.pasantias.map(p=>p.fuente))].join(' y ')}.</p>
+      <div class="intern-list">${c.pasantias.map((p,i)=>internCardFor(carr,p,i)).join('')}</div>
+    </section>
+
+    <div class="grid2">
+      <section class="card" style="margin:0">
+        <h3>Dónde puedes hacer tu práctica</h3>
+        <div class="pill-row">${c.practica.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>
+      </section>
+      <section class="card" style="margin:0">
+        <h3>Lo que suelen pedir</h3>
+        <div class="pill-row">${c.requisitos.map(x=>`<span class="pill">${ic('check',14)} ${esc(x)}</span>`).join('')}</div>
+      </section>
+    </div>
+  `;
+}
+
+function viewGrupos(){
+  if(!S.uni) return `
+    <p class="date">Mis grupos</p>
+    <h1 class="page">Grupos de tu universidad</h1>
+    <p class="lead">Vincula tu universidad para ver los semilleros, clubes y comunidades de los que haces parte.</p>
+    <section class="card"><h3>¿Tu universidad usa Conectar?</h3>
+      <p class="sub">Escribe el código que te dieron para vincularte.</p>
+      <form class="join" data-form="join"><input name="code" maxlength="8" placeholder="EJ. QANC3B" autocomplete="off"><button class="btn btn-blue" disabled>Unirme</button></form>
+      <div class="err" id="joinErr"></div></section>`;
+  const gs = GRUPOS(S.user.carrera);
+  return `
+    <p class="date">${esc(S.uni.nombre)}</p>
+    <h1 class="page">Tus grupos en la universidad</h1>
+    <p class="lead">Haces parte de ${gs.length} grupos. Aquí ves sus próximos encuentros y tu rol en cada uno.</p>
+    <div class="grid2">${gs.map(g=>`
+      <div class="group">
+        <div class="between"><div class="ic" style="background:${g.col}">${ic(g.icon,22)}</div><span class="role">${esc(g.rol)}</span></div>
+        <b>${esc(g.n)}</b><p>${esc(g.d)}</p>
+        <div class="foot"><span>${g.m} miembros</span><span class="row" style="gap:5px">${ic('clock',15)}${esc(g.prox)}</span></div>
+      </div>`).join('')}</div>
+    <div class="section-title">Otros grupos de ${esc(S.uni.nombre)}</div>
+    <div class="grid3">${COMUNIDADES.slice(0,3).map(comCard).join('')}</div>
+  `;
+}
+
+function viewCamino(){
+  const c = carrera();
+  const sem = Number(S.user.semestre) || 1;
+  const pct = Math.min(100, Math.round(sem/10*100));
+  const step = (state, n, kicker, title, body) => `
+    <div class="step ${state}"><div class="node">${state==='done'?ic('check',15):n}</div>
+      <div class="card"><div class="kicker">${kicker}</div><h3>${title}</h3>${body}</div></div>`;
+  const pills = (arr) => `<div class="pill-row">${arr.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>`;
+  const enCole = S.user.nivel === 'Estudiante de colegio';
+  return `
+    <p class="date">Mi camino</p>
+    <h1 class="page">Tu ruta en ${esc(S.user.carrera)}</h1>
+    <p class="lead">De prospecto a profesional: dónde estás hoy, dónde puedes hacer la práctica y dónde puedes trabajar después según tu perfil.</p>
+    <div class="path">
+      ${step(enCole?'now':'done',1,'Prospecto','Elegiste tu carrera',`<p class="sub">Test vocacional, ferias universitarias y conversaciones con estudiantes de ${esc(S.user.carrera)}.</p>`)}
+      ${step(enCole?'':'now',2,enCole?'Siguiente':'Estás aquí',`Universidad${S.uni?` · ${esc(S.uni.nombre)}`:''}`,
+        `<p class="sub">${enCole?'Pronto empezarás tu carrera.':`${sem}° semestre de 10 · ${pct}% de la carrera`}</p>${enCole?'':`<div class="progress"><i style="width:${pct}%"></i></div>`}`)}
+      ${step('',3,`Práctica · desde 6° semestre`,'Haces la práctica aquí',`${pills(c.practica)}<div style="margin-top:14px"><a class="link" href="#pasantias">Ver ${c.pasantias.length} pasantías abiertas →</a></div>`)}
+      ${step('',4,'Graduación','Te gradúas como profesional en '+esc(S.user.carrera),`<p class="sub">Trabajo de grado, prueba Saber Pro y certificación de idioma.</p>`)}
+      ${step('',5,'Primer empleo','Después puedes trabajar como',pills(c.empleos))}
+      ${step('',6,'Crecimiento','A futuro, según tu perfil',pills(c.crecimiento))}
+    </div>
+  `;
+}
+
+function viewAsistente(){
+  if(!S.chat.length) S.chat = [{from:'bot', t:`¡Hola, ${S.user.name.split(' ')[0]}! Soy tu asistente de Conectar. Puedo contarte sobre pasantías, tu camino en ${S.user.carrera}, tus grupos o personas con tu misma vocación.`}];
+  return `
+    <p class="date">Asistente</p>
+    <h1 class="page">Tu asistente</h1>
+    <p class="lead">Pregúntale por carreras, universidades, tu agenda o quién más sueña lo mismo que tú. (Demo con respuestas predefinidas.)</p>
+    <section class="card chat">
+      <div class="msgs" id="msgs">${S.chat.map(m=>`<div class="msg ${m.from}">${esc(m.t)}</div>`).join('')}</div>
+      <div class="quick">${['¿Qué pasantías hay para mí?','¿Cuál es mi camino?','¿De qué grupos hago parte?','¿Quién estudia lo mismo que yo?'].map(q=>`<button data-quick="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+      <form class="chat-in" data-form="chat"><input name="q" placeholder="Escribe tu pregunta…" autocomplete="off"><button class="btn btn-blue" aria-label="Enviar">${ic('send',18)}</button></form>
+    </section>`;
+}
+
+function botReply(q){
+  const t = q.toLowerCase();
+  const c = carrera();
+  if(/pasant|práctica|practica|vacante|aplicar/.test(t))
+    return `Hay ${c.pasantias.length} pasantías abiertas para ${S.user.carrera}:\n\n${c.pasantias.map((p,i)=>`${i+1}. ${p.rol} — ${p.sector} (${p.lugar})`).join('\n')}\n\nPuedes aplicar desde la pestaña Pasantías.`;
+  if(/camino|ruta|gradu|trabaj|empleo|futuro/.test(t))
+    return `Tu camino en ${S.user.carrera}: práctica en ${c.practica.slice(0,2).join(' o ').toLowerCase()}, y después puedes trabajar como ${c.empleos.slice(0,3).join(', ').toLowerCase()}. Mira Mi camino para el detalle.`;
+  if(/grupo|semillero|club|universidad/.test(t))
+    return S.uni ? `Haces parte de ${GRUPOS(S.user.carrera).length} grupos en ${S.uni.nombre}: ${GRUPOS(S.user.carrera).map(g=>g.n).join('; ')}.` : 'Aún no has vinculado tu universidad. Escribe tu código (por ejemplo QANC3B) en la sección "¿Tu universidad usa Conectar?" de Para ti.';
+  if(/quién|quien|persona|vocaci|comunidad|conectar/.test(t)){
+    const m = PEOPLE.filter(p=>p.c===S.user.carrera);
+    return `${m.length} personas en Conectar comparten tu vocación: ${m.map(p=>p.n).join(', ')}. Encuéntralas en Comunidad.`;
+  }
+  if(/agenda|hoy|cuando|cuándo/.test(t))
+    return S.uni ? `Tu próximo encuentro: ${GRUPOS(S.user.carrera)[0].n}, ${GRUPOS(S.user.carrera)[0].prox}.` : 'Vincula tu universidad para ver tu agenda de grupos.';
+  return 'Buena pregunta. En esta demo puedo ayudarte con pasantías, tu camino profesional, tus grupos y personas con tu misma vocación.';
+}
+
+function comCard(k){
+  const on = S.communities.includes(k.id);
+  return `<div class="group">
+    <div class="between"><div class="ic" style="background:${k.col}">${ic(k.icon,22)}</div><span class="sub" style="font-size:13px;color:var(--muted)">${esc(k.cat)}</span></div>
+    <b>${esc(k.n)}</b>
+    <div class="foot"><span>${(k.m + (on?1:0)).toLocaleString('es-CO')} miembros</span>
+      <button class="btn ${on?'btn-ok':'btn-dark'} btn-sm" data-join="${k.id}">${on?ic('check',15)+'Unido':'Unirme'}</button></div>
+  </div>`;
+}
+
+function viewComunidad(){
+  const f = S.peopleFilter, q = (S.q||'').toLowerCase();
+  const list = PEOPLE.filter(p =>
+    (f==='Todos' || (f==='Mi vocación' && p.c===S.user.carrera) || (f==='Colegio' && p.tipo==='Colegio') || (f==='Universidad' && p.tipo==='Universidad') || (f==='Conectados' && S.connections.includes(p.id))) &&
+    (!q || (p.n+' '+p.c+' '+p.u).toLowerCase().includes(q)));
+  return `
+    <p class="date">Comunidad</p>
+    <h1 class="page">Personas con las que puedes conectar</h1>
+    <p class="lead">Estudiantes de colegio y universidad que están construyendo su camino, como tú. Llevas ${S.connections.length} conexion${S.connections.length===1?'':'es'}.</p>
+    <div class="row" style="margin-bottom:14px"><input class="search" data-search placeholder="Buscar por nombre, carrera o universidad" value="${esc(S.q)}"></div>
+    <div class="chips">${['Todos','Mi vocación','Universidad','Colegio','Conectados'].map(x=>`<button class="chip ${f===x?'active':''}" data-pf="${x}">${x}</button>`).join('')}</div>
+    <div class="grid3">${list.map(p=>`
+      <div class="person">
+        <div class="top">${avatar(p.n)}<div><b>${esc(p.n)}</b><small>${esc(p.c)}${p.s?` · ${p.s}° sem`:''}</small></div></div>
+        ${p.c===S.user.carrera?'<span class="same">Tu misma vocación</span>':''}
+        <p>${esc(p.t)}</p>
+        <div class="between" style="margin-top:auto"><small class="sub" style="color:var(--muted);font-size:13px">${esc(p.u)}</small>${connectBtn(p.id,true)}</div>
+      </div>`).join('') || '<p class="empty">No encontramos personas con ese filtro.</p>'}</div>
+    <div class="section-title">Comunidades</div>
+    <div class="grid3">${COMUNIDADES.map(comCard).join('')}</div>
+  `;
+}
+
+function viewPerfil(){
+  const u = S.user;
+  return `
+    <p class="date">Perfil</p>
+    <h1 class="page">Tu perfil</h1>
+    <p class="lead">Así te ven las demás personas en Conectar.</p>
+    <section class="card">
+      <div class="profile-head">${avatar(u.name)}<div><h3 style="font-size:24px;margin:0">${esc(u.name)}</h3><p class="sub">${esc(u.nivel)} · ${esc(u.ciudad)}</p></div>
+        <button class="btn btn-ghost" style="margin-left:auto" data-act="edit">${ic('pen',16)}Editar</button></div>
+    </section>
+    <div class="kv">
+      <div><small>Universidad</small><b>${S.uni?esc(S.uni.nombre):'Sin vincular'}</b></div>
+      <div><small>Carrera</small><b>${esc(u.carrera)}</b></div>
+      <div><small>Semestre</small><b>${u.nivel==='Estudiante de colegio'?'—':esc(u.semestre)+'°'}</b></div>
+      <div><small>Conexiones</small><b>${S.connections.length}</b></div>
+      <div><small>Comunidades</small><b>${S.communities.length}</b></div>
+      <div><small>Pasantías aplicadas</small><b>${S.applied.length}</b></div>
+    </div>
+    <section class="card" style="margin-top:22px">
+      <h3>Intereses</h3>
+      <div class="pill-row">${u.intereses.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>
+    </section>
+    <button class="btn btn-ghost" data-act="reset">Reiniciar demo</button>
+  `;
+}
+
+/* ================== Modal de perfil ================== */
+function openProfileModal(uni, code){
+  const u = S.user;
+  const bg = document.createElement('div');
+  bg.className = 'modal-bg';
+  bg.innerHTML = `<form class="modal" data-form="profile">
+    <div class="between">${uni?`<div class="uni-logo">${esc(uni.sigla)}</div>`:'<span></span>'}<button type="button" class="icon-btn" data-close>${ic('x')}</button></div>
+    <h3>${uni?`¡Bienvenido a ${esc(uni.nombre)}!`:'Editar perfil'}</h3>
+    <p class="sub" style="color:var(--muted)">${uni?`Código ${esc(code)} verificado. Completa tu perfil para vincularte.`:'Actualiza tus datos.'}</p>
+    <div class="field"><label>Nombre completo</label><input name="name" required value="${esc(u.name)}"></div>
+    <div class="two">
+      <div class="field"><label>Soy</label><select name="nivel">${['Estudiante universitario','Estudiante de colegio'].map(x=>`<option ${x===u.nivel?'selected':''}>${x}</option>`).join('')}</select></div>
+      <div class="field"><label>Semestre</label><select name="semestre">${Array.from({length:10},(_,i)=>i+1).map(n=>`<option value="${n}" ${n==u.semestre?'selected':''}>${n}°</option>`).join('')}</select></div>
+    </div>
+    <div class="field"><label>Carrera</label><select name="carrera">${Object.keys(CARRERAS).map(k=>`<option ${k===u.carrera?'selected':''}>${esc(k)}</option>`).join('')}</select></div>
+    <div class="field"><label>Ciudad</label><input name="ciudad" value="${esc(uni?uni.ciudad:u.ciudad)}"></div>
+    <div class="field"><label>Intereses (separados por coma)</label><input name="intereses" value="${esc(u.intereses.join(', '))}"></div>
+    <button class="btn btn-dark" style="width:100%;height:52px;margin-top:20px">${uni?'Crear mi perfil':'Guardar cambios'}</button>
+  </form>`;
+  document.body.appendChild(bg);
+  const close = () => bg.remove();
+  bg.addEventListener('click', e => { if(e.target===bg || e.target.closest('[data-close]')) close(); });
+  bg.querySelector('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    S.user = {
+      name:(fd.get('name')||'').trim() || u.name,
+      nivel:fd.get('nivel'), semestre:Number(fd.get('semestre')), carrera:fd.get('carrera'),
+      ciudad:(fd.get('ciudad')||'').trim(),
+      intereses:String(fd.get('intereses')||'').split(',').map(s=>s.trim()).filter(Boolean)
+    };
+    if(uni){ S.uni = uni; S.code = code; }
+    save(); close(); render();
+    toast(uni ? `Perfil creado en ${uni.nombre}` : 'Perfil actualizado');
+  });
+}
+
+/* ================== Render y eventos ================== */
+const VIEWS = {parati:viewParaTi, camino:viewCamino, pasantias:viewPasantias, grupos:viewGrupos, asistente:viewAsistente, comunidad:viewComunidad, perfil:viewPerfil};
+function currentView(){ const h = location.hash.slice(1); return VIEWS[h] ? h : 'parati'; }
+
+function render(){
+  const v = currentView();
+  const withRight = v === 'parati';
+  document.getElementById('root').innerHTML = `
+    <div class="app ${withRight?'':'wide'}">
+      ${sidebar(v)}
+      <main class="main">
+        <div class="mobile-top"><div class="row">${LOGO}<b style="font-size:18px">Conectar</b></div>${avatar(S.user.name,36)}</div>
+        ${VIEWS[v]()}
+      </main>
+      ${withRight ? rightColumn() : ''}
+    </div>`;
+  const m = document.getElementById('msgs'); if(m) m.scrollTop = m.scrollHeight;
+}
+
+function sendChat(q){
+  q = q.trim(); if(!q) return;
+  S.chat.push({from:'me', t:q}, {from:'bot', t:botReply(q)});
+  save();
+  if(currentView()!=='asistente') location.hash = 'asistente'; else render();
+}
+
+const toggle = (arr, v) => arr.includes(v) ? arr.filter(x=>x!==v) : [...arr, v];
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-filter],[data-connect],[data-join],[data-like],[data-save],[data-go],[data-act],[data-quick],[data-pf],[data-apply]');
+  if(!el) return;
+  const d = el.dataset;
+  if(d.filter){ S.filter = d.filter; }
+  else if(d.connect){ const id = Number(d.connect); const was = S.connections.includes(id); S.connections = toggle(S.connections, id); if(!was) toast(`Solicitud enviada a ${PEOPLE.find(p=>p.id===id).n}`); }
+  else if(d.join){ const was = S.communities.includes(d.join); S.communities = toggle(S.communities, d.join); if(!was) toast(`Te uniste a ${COMUNIDADES.find(c=>c.id===d.join).n}`); }
+  else if(d.like){ S.liked = toggle(S.liked, d.like); }
+  else if(d.save){ S.saved = toggle(S.saved, d.save); }
+  else if(d.pf){ S.peopleFilter = d.pf; }
+  else if(d.go){ location.hash = d.go; return; }
+  else if(d.quick){ sendChat(d.quick); return; }
+  else if(d.apply){ if(!S.applied.includes(d.apply)){ S.applied.push(d.apply); save(); setTimeout(render, 50); toast('Abrimos la vacante en una nueva pestaña'); } return; }
+  else if(d.act==='reset'){ if(confirm('¿Reiniciar la demo? Se borrará tu perfil y tu universidad vinculada.')){ S = structuredClone(DEFAULT_STATE); save(); location.hash='parati'; render(); } return; }
+  else if(d.act==='edit'){ openProfileModal(null); return; }
+  else if(d.act==='notif'){ toast(S.uni ? `Tienes ${carrera().pasantias.length} pasantías nuevas para ${S.user.carrera}` : 'No tienes notificaciones nuevas'); return; }
+  save(); render();
+});
+
+document.addEventListener('input', e => {
+  const f = e.target.closest('[data-form="join"]');
+  if(f){ e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,''); f.querySelector('button').disabled = e.target.value.length < 4; const er=document.getElementById('joinErr'); if(er) er.textContent=''; }
+  if(e.target.matches('[data-search]')){ S.q = e.target.value; const pos = e.target.selectionStart; render(); const s = document.querySelector('[data-search]'); s.focus(); s.setSelectionRange(pos,pos); }
+});
+
+document.addEventListener('change', e => {
+  if(e.target.matches('[data-sel="pasCarrera"]')){ S.pasCarrera = e.target.value; save(); render(); }
+});
+
+document.addEventListener('submit', e => {
+  const f = e.target.dataset.form;
+  if(f==='join'){
+    e.preventDefault();
+    const code = e.target.code.value.trim().toUpperCase();
+    const uni = UNIVERSIDADES[code];
+    if(!uni){ document.getElementById('joinErr').textContent = 'Ese código no existe. Revisa con tu universidad (demo: QANC3B).'; return; }
+    openProfileModal(uni, code);
+  } else if(f==='ask' || f==='chat'){
+    e.preventDefault();
+    sendChat(f==='ask' ? (e.target.q.value || e.target.q.placeholder) : e.target.q.value);
+  }
+});
+
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0,0); });
+render();
+</script>
+</body>
+</html>
