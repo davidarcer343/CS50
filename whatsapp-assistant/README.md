@@ -99,7 +99,7 @@ Para ajustar el comportamiento:
 ## Costos
 
 - **WhatsApp**: las respuestas a tus mensajes son gratis. Cada plantilla que el bot envía fuera de la ventana de 24 h tiene un costo pequeño según el país (consulta la tabla de precios de Meta).
-- **Claude**: cada pregunta, cada resumen y cada lote de correos nuevos es una llamada. Revisar el correo cuando no hay nada nuevo no llama a Claude. El modelo se cambia con `CLAUDE_MODEL`.
+- **Claude**: por defecto todo usa **Claude Haiku 5.5**, el modelo más barato: alrededor de **US$1–3 al mes** con uso diario normal (unos 15 mensajes y 30 correos nuevos al día). Si las respuestas del chat se quedan cortas en preguntas complicadas, cambia solo el chat a Sonnet 5.5 (`CLAUDE_MODEL=claude-sonnet-5-5`, unos US$15–25 al mes) y deja las alertas y el resumen en Haiku. Revisar el correo cuando no hay nada nuevo no llama a Claude.
 - **Servidor**: un plan básico de Railway, Fly.io o un VPS alcanza de sobra.
 
 ## Desarrollo

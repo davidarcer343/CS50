@@ -1,6 +1,6 @@
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
-import { client, FALLBACK, nowInTz, ownerContextBlock } from "./claude.ts";
+import { client, modelParams, nowInTz, ownerContextBlock } from "./claude.ts";
 import { config } from "./config.ts";
 import { db, getKV, setKV } from "./db.ts";
 import { getEmail, gmailLink, searchEmails, type EmailFull } from "./gmail.ts";
@@ -61,12 +61,11 @@ async function classify(emails: EmailFull[]) {
     .join("\n\n");
 
   const res = await client.beta.messages.parse({
-    model: config.CLAUDE_MODEL,
+    ...modelParams(config.CLAUDE_MODEL_BACKGROUND),
     max_tokens: 16000,
     system: SYSTEM,
     messages: [{ role: "user", content: `Fecha actual: ${nowInTz()}\n\nCorreos nuevos:\n\n${payload}` }],
     output_config: { effort: "low", format: betaZodOutputFormat(TriageSchema) },
-    ...FALLBACK,
   });
   if (res.stop_reason === "refusal" || !res.parsed_output) {
     throw new Error(`Clasificación fallida (stop_reason=${res.stop_reason})`);

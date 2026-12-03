@@ -31,7 +31,9 @@ const schema = z.object({
 
   // Claude
   ANTHROPIC_API_KEY: z.string().optional(),
-  CLAUDE_MODEL: z.string().default("claude-opus-5-5"),
+  // Modelo del chat (tus preguntas) y de las tareas de fondo (alertas de correo y resumen diario)
+  CLAUDE_MODEL: z.string().default("claude-haiku-5-5"),
+  CLAUDE_MODEL_BACKGROUND: z.string().default("claude-haiku-5-5"),
   // Contexto sobre ti para que el bot decida qué es importante (nombre, trabajo, personas clave…)
   OWNER_CONTEXT: z.string().default(""),
 

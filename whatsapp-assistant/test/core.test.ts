@@ -26,6 +26,7 @@ Object.assign(process.env, env);
 
 const wa = await import("../src/whatsapp.ts");
 const tasks = await import("../src/tasks.ts");
+const claude = await import("../src/claude.ts");
 
 function sign(body: string) {
   return "sha256=" + createHmac("sha256", env.WHATSAPP_APP_SECRET).update(body).digest("hex");
@@ -75,6 +76,13 @@ test("parseWebhook extrae texto y botones", () => {
     msgs.map((m) => m.text),
     ["hola", "Ver", null],
   );
+});
+
+test("modelParams solo pide reintento ante rechazos a modelos que lo admiten", () => {
+  assert.deepEqual(claude.modelParams("claude-haiku-5-5"), { model: "claude-haiku-5-5" });
+  const sonnet = claude.modelParams("claude-sonnet-5-5");
+  assert.equal(sonnet.model, "claude-sonnet-5-5");
+  assert.equal("fallbacks" in sonnet && sonnet.fallbacks, "default");
 });
 
 test("CRUD de pendientes", () => {

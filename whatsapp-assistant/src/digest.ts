@@ -1,4 +1,4 @@
-import { client, FALLBACK, nowInTz, ownerContextBlock, textOf, todayISO } from "./claude.ts";
+import { client, modelParams, nowInTz, ownerContextBlock, textOf, todayISO } from "./claude.ts";
 import { config } from "./config.ts";
 import { db } from "./db.ts";
 import { searchEmails } from "./gmail.ts";
@@ -56,12 +56,11 @@ export async function buildDigest(): Promise<string> {
   ].join("\n");
 
   const res = await client.beta.messages.create({
-    model: config.CLAUDE_MODEL,
+    ...modelParams(config.CLAUDE_MODEL_BACKGROUND),
     max_tokens: 4000,
     system: SYSTEM,
     messages: [{ role: "user", content: input }],
     output_config: { effort: "low" },
-    ...FALLBACK,
   });
   return textOf(res);
 }
