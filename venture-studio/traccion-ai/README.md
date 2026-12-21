@@ -10,4 +10,5 @@ Proyecto actual del venture studio. Etapa: **discovery**.
 |---|---|
 | [icp.md](icp.md) | Perfil de cliente ideal, disparadores, anti-ICP y preguntas pendientes |
 | [fuentes.md](fuentes.md) | Mapa de fuentes para encontrar al ICP |
+| [priorizacion.md](priorizacion.md) | Por dónde empezar: ponderación de países y fuentes, y pilotos con productos de Makers |
 | [index.html](index.html) | Versión visual sencilla para la exposición (abrir en el navegador) |

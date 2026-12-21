@@ -3,6 +3,8 @@
 > Objetivo: saber **de dónde sacar startups** que cumplan el [ICP](icp.md).
 > Estado: discovery. Los nombres de programas y eventos están **por verificar** (vigencia, fechas y acceso).
 
+> **Ponderación por país y por fuente, y plan de pilotos con productos de Makers:** ver [priorizacion.md](priorizacion.md).
+
 ## Resumen por prioridad
 
 | Nivel | Tipo de fuente | Por qué | Esfuerzo |
