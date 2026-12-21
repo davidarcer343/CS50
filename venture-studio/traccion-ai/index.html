@@ -167,9 +167,9 @@
     <p class="lead">Los pilotos se hacen con productos de la comunidad Makers. Así validamos el servicio con confianza ya ganada y sin costo de adquisición, antes de prospectar afuera.</p>
     <div class="road">
       <div class="phase zero"><span class="dot"></span><div class="card"><span class="pill p-mint">Fase 0 · Ahora</span><h4>Piloto interno</h4><small>Colombia · productos Makers</small><p>De 3 a 5 productos que cumplan el ICP, conectados con corporativos de nuestra red. Resultado: casos de éxito y un playbook.</p></div></div>
-      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 1 · Ola 1</span><h4>Colombia</h4><small>Red propia + aceleradoras</small><p>Primeros clientes externos usando los casos de la fase 0 como argumento.</p></div></div>
-      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 2 · Ola 2</span><h4 id="w2names">Perú, México, Chile</h4><small>Aceleradoras + señales AI</small><p>Expandir con el playbook probado y aliados locales.</p></div></div>
-      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 3 · Ola 3</span><h4 id="w3names">Ecuador, Panamá</h4><small>Comunidades + data</small><p>Cubrir la región andina y Centroamérica.</p></div></div>
+      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 1 · Ola 1</span><h4 id="w1names">Colombia, Chile</h4><small>Red propia + aceleradoras</small><p>Primeros clientes externos usando los casos de la fase 0 como argumento.</p></div></div>
+      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 2 · Ola 2</span><h4 id="w2names">México, Perú, Panamá, Ecuador</h4><small>Aceleradoras + señales AI</small><p>Expandir con el playbook probado y aliados locales.</p></div></div>
+      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 3 · Ola 3</span><h4 id="w3names">Ningún país con estos pesos</h4><small>Comunidades + data</small><p>Los países con menor puntaje, una vez probado el modelo.</p></div></div>
     </div>
     <p class="note">En paralelo, desde la fase 0: la vertical A (comunidad y PDFs) crece en toda Hispanoamérica. Las olas 2 y 3 se actualizan según los pesos de la sección de países.</p>
   </section>
@@ -177,12 +177,20 @@
   <section id="paises">
     <div class="eyebrow">03 · Ponderación de países</div>
     <h2>¿Dónde empezamos a prospectar?</h2>
-    <p class="lead">Mueve los pesos y el ranking se recalcula. Haz clic en un país para ver por qué fuentes empezar ahí.</p>
+    <p class="lead">Contactos se consiguen en todos lados. Lo que más pesa es qué tan conectada está la población para penetrar con esto. Mueve los pesos y el ranking se recalcula; haz clic en un país para ver por qué fuentes empezar ahí.</p>
+    <div class="card" style="margin-top:20px">
+      <h3>Conectividad de la población <span style="color:var(--muted);font-weight:400">· datos reales, % de la población</span></h3>
+      <table>
+        <thead><tr><th>País</th><th>Internet (40 %)</th><th>LinkedIn: B2B (35 %)</th><th>Instagram: comunidad (25 %)</th><th>Puntaje 1–5</th></tr></thead>
+        <tbody id="connBody"></tbody>
+      </table>
+      <p class="note">Internet: DataReportal, Digital 2025 (enero de 2025). LinkedIn e Instagram: NapoleonCat, 2025 (el mes varía según el país). LinkedIn cuenta miembros registrados, no usuarios activos. Cada dato se compara con el mejor país (que recibe 5) y se promedia con los pesos indicados.</p>
+    </div>
     <div class="weigh">
       <div class="card sliders" id="cSliders"></div>
       <div class="card"><div class="rank" id="cRank"></div><div class="csrc" id="cSrc"></div></div>
     </div>
-    <p class="note">Puntajes de 1 a 5: hipótesis del equipo para discutir, no datos medidos. Olas: 4 o más es la ola 1, entre 3 y 4 la ola 2, y menos de 3 la ola 3.</p>
+    <p class="note">La conectividad sale de datos reales. Ecosistema, compradores, facilidad operativa y costo (1 a 5) siguen siendo hipótesis del equipo para discutir. Olas: 4 o más es la ola 1, entre 3 y 4 la ola 2, y menos de 3 la ola 3.</p>
   </section>
 
   <section id="fuentes">
@@ -255,17 +263,37 @@ const COUNTRY_SOURCES = {
   PA:"Ciudad del Saber"
 };
 
-const countries = {
-  criteria:[["Red 30x / Makers",30],["Ecosistema B2B temprano",25],["Compradores corporativos",20],["Facilidad operativa",15],["Bajo costo de entrar",10]],
-  items:[
-    {code:"CO",name:"Colombia",s:[5,4,4,5,5]},
-    {code:"PE",name:"Perú",s:[2,3,4,5,4]},
-    {code:"MX",name:"México",s:[1,5,5,3,2]},
-    {code:"CL",name:"Chile",s:[2,4,4,3,3]},
-    {code:"EC",name:"Ecuador",s:[2,2,3,5,4]},
-    {code:"PA",name:"Panamá",s:[2,2,3,5,3]}
-  ]
+// Conectividad: % de la población. Internet: DataReportal Digital 2025 (ene 2025).
+// LinkedIn e Instagram: NapoleonCat 2025 (meses distintos por país; Chile calculado sobre su población).
+const CONN = {
+  CO:{internet:77.3, linkedin:30.0, instagram:43.6},
+  PE:{internet:79.5, linkedin:31.8, instagram:31.7},
+  MX:{internet:83.3, linkedin:19.0, instagram:40.7},
+  CL:{internet:94.1, linkedin:46.5, instagram:71.0},
+  EC:{internet:83.7, linkedin:28.7, instagram:36.2},
+  PA:{internet:78.0, linkedin:32.3, instagram:58.6}
 };
+const CONN_W = {internet:.40, linkedin:.35, instagram:.25};
+const CONN_MAX = Object.fromEntries(Object.keys(CONN_W).map(k => [k, Math.max(...Object.values(CONN).map(c => c[k]))]));
+const connScore = code => Object.keys(CONN_W).reduce((acc, k) => acc + CONN_W[k] * 5 * CONN[code][k] / CONN_MAX[k], 0);
+
+const countries = {
+  criteria:[["Conectividad de la población",30],["Ecosistema B2B temprano",25],["Compradores corporativos",20],["Facilidad operativa",15],["Bajo costo de entrar",10]],
+  items:[
+    {code:"CO",name:"Colombia",s:[4,4,5,5]},
+    {code:"PE",name:"Perú",s:[3,4,5,4]},
+    {code:"MX",name:"México",s:[5,5,3,2]},
+    {code:"CL",name:"Chile",s:[4,4,3,3]},
+    {code:"EC",name:"Ecuador",s:[2,3,5,4]},
+    {code:"PA",name:"Panamá",s:[2,3,5,3]}
+  ].map(it => ({...it, s:[connScore(it.code), ...it.s]}))
+};
+
+document.getElementById('connBody').innerHTML = countries.items
+  .map(it => ({it, c:CONN[it.code], sc:it.s[0]}))
+  .sort((a, b) => b.sc - a.sc)
+  .map(({it, c, sc}) => `<tr><td><span class="code" style="padding:3px 8px">${it.code}</span> ${it.name}</td><td>${c.internet.toFixed(1)} %</td><td>${c.linkedin.toFixed(1)} %</td><td>${c.instagram.toFixed(1)} %</td><td><b>${sc.toFixed(2)}</b></td></tr>`)
+  .join('');
 const sources = {
   criteria:[["Ajuste al ICP",30],["Calidez / confianza",25],["Velocidad al primer piloto",20],["Volumen",15],["Bajo costo",10]],
   items:[
@@ -335,7 +363,8 @@ const cRows = widget(countries, document.getElementById('cSliders'), document.ge
   waves: true,
   onPick: pickCountry,
   onDraw: rows => {
-    const names = wv => rows.filter(r => r.wave === wv && r.code !== 'CO').sort((a, b) => a.rank - b.rank).map(r => r.name).join(', ') || '—';
+    const names = wv => rows.filter(r => r.wave === wv).sort((a, b) => a.rank - b.rank).map(r => r.name).join(', ') || 'Ningún país con estos pesos';
+    document.getElementById('w1names').textContent = names(1);
     document.getElementById('w2names').textContent = names(2);
     document.getElementById('w3names').textContent = names(3);
     const sel = rows.find(r => r.el.classList.contains('sel'));

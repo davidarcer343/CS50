@@ -1,12 +1,12 @@
 # Priorización: por dónde empezar a prospectar
 
 > Complementa [fuentes.md](fuentes.md). No basta con listar aceleradoras, bases de datos y comunidades: hay que decidir **dónde y con qué fuente empezar**.
-> ⚠️ Los puntajes (1 a 5) son **hipótesis del equipo para discutir**, no datos medidos. En [index.html](index.html) se pueden mover los pesos y el ranking se recalcula.
+> ⚠️ La conectividad por país sale de **datos reales**. El resto de los puntajes (1 a 5) son **hipótesis del equipo para discutir**. En [index.html](index.html) se pueden mover los pesos y el ranking se recalcula.
 
 ## Lógica en tres pasos
 
 1. **Pilotar en casa:** primero probamos la conexión con **productos de la comunidad Makers**, en Colombia.
-2. **Prospectar por olas:** Colombia primero, luego los países cercanos según su puntaje.
+2. **Prospectar por olas:** el orden depende de qué tan conectada está la población de cada país, además de otros criterios.
 3. **Fuentes ponderadas:** en cada país empezamos por las fuentes con mayor puntaje.
 
 ---
@@ -27,30 +27,53 @@ Antes de salir a prospectar startups externas, validamos el servicio con product
 
 ## 2. Ponderación de países
 
-| Criterio | Peso |
-|---|---|
-| Red 30x / Makers (acceso cálido) | 30 % |
-| Ecosistema de startups B2B tempranas | 25 % |
-| Compradores corporativos alcanzables | 20 % |
-| Facilidad operativa (cercanía, zona horaria, idioma) | 15 % |
-| Bajo costo de entrar | 10 % |
+Contactos se consiguen en todos lados. Por eso el criterio principal no es nuestra red, sino **qué tan conectada está la población** para penetrar con esto.
 
-| País | Red | Ecosistema | Compradores | Operación | Costo | **Puntaje** | Ola |
+| Criterio | Peso | Origen |
+|---|---|---|
+| **Conectividad de la población** | 30 % | **Datos reales** (ver abajo) |
+| Ecosistema de startups B2B tempranas | 25 % | Hipótesis |
+| Compradores corporativos alcanzables | 20 % | Hipótesis |
+| Facilidad operativa (cercanía, zona horaria, idioma) | 15 % | Hipótesis |
+| Bajo costo de entrar | 10 % | Hipótesis |
+
+### 2.1 Conectividad de la población (% de la población)
+
+| País | Internet (40 %) | LinkedIn: B2B (35 %) | Instagram: comunidad (25 %) | **Puntaje 1–5** |
+|---|---|---|---|---|
+| Chile | 94.1 % | 46.5 % | 71.0 % | **5.00** |
+| Panamá | 78.0 % | 32.3 % | 58.6 % | **3.91** |
+| Colombia | 77.3 % | 30.0 % | 43.6 % | **3.54** |
+| Ecuador | 83.7 % | 28.7 % | 36.2 % | **3.50** |
+| Perú | 79.5 % | 31.8 % | 31.7 % | **3.44** |
+| México | 83.3 % | 19.0 % | 40.7 % | **3.20** |
+
+- **Por qué estos tres datos:** internet mide el alcance general, LinkedIn mide la audiencia B2B (vertical B) e Instagram mide la audiencia de comunidad (vertical A).
+- **Cómo se calcula:** cada dato se compara con el mejor país (que recibe 5) y se promedia con los pesos indicados.
+- **Fuentes:**
+  - Internet: [DataReportal, Digital 2025](https://datareportal.com/reports/digital-2025-colombia) de cada país, con datos de enero de 2025.
+  - LinkedIn e Instagram: [NapoleonCat 2025](https://napoleoncat.com/stats/social-media-users-in-colombia/2025). El mes del dato varía según el país; en Chile calculé el porcentaje sobre la población de DataReportal.
+- ⚠️ LinkedIn cuenta miembros registrados, no usuarios activos.
+
+### 2.2 Resultado
+
+| País | Conectividad | Ecosistema | Compradores | Operación | Costo | **Puntaje** | Ola |
 |---|---|---|---|---|---|---|---|
-| 🇨🇴 Colombia | 5 | 4 | 4 | 5 | 5 | **4.55** | 1 |
-| 🇵🇪 Perú | 2 | 3 | 4 | 5 | 4 | **3.30** | 2 |
-| 🇲🇽 México | 1 | 5 | 5 | 3 | 2 | **3.20** | 2 |
-| 🇨🇱 Chile | 2 | 4 | 4 | 3 | 3 | **3.15** | 2 |
-| 🇪🇨 Ecuador | 2 | 2 | 3 | 5 | 4 | **2.85** | 3 |
-| 🇵🇦 Panamá | 2 | 2 | 3 | 5 | 3 | **2.75** | 3 |
+| Colombia | 3.54 | 4 | 4 | 5 | 5 | **4.11** | 1 |
+| Chile | 5.00 | 4 | 4 | 3 | 3 | **4.05** | 1 |
+| México | 3.20 | 5 | 5 | 3 | 2 | **3.86** | 2 |
+| Perú | 3.44 | 3 | 4 | 5 | 4 | **3.73** | 2 |
+| Panamá | 3.91 | 2 | 3 | 5 | 3 | **3.32** | 2 |
+| Ecuador | 3.50 | 2 | 3 | 5 | 4 | **3.30** | 2 |
 
 **Olas:** puntaje de 4 o más es la ola 1, entre 3 y 4 la ola 2, y menos de 3 la ola 3.
 
 **Lectura:**
-- **Colombia** es claramente el punto de partida, porque ahí está nuestra red.
-- **Perú** es el siguiente: está cerca, comparte zona horaria y tiene compradores corporativos.
-- **México y Chile** tienen ecosistemas más grandes, pero no tenemos red allí. Entran en la ola 2 si conseguimos aliados locales.
-- **Ecuador y Panamá** son fáciles de operar, pero tienen menos volumen.
+- **Colombia** sigue de primera: tiene buena conectividad y es donde operamos, y además ahí van los pilotos con Makers.
+- **Chile** sube a la ola 1: es, por lejos, la población más conectada (94 % en internet, 46 % en LinkedIn y 71 % en Instagram).
+- **México** tiene el ecosistema y los compradores más grandes, pero la penetración de LinkedIn más baja (19 %).
+- **Panamá** destaca en Instagram (59 %): es un buen mercado para la vertical A (comunidad), aunque es pequeño.
+- **Perú y Ecuador** tienen conectividad media y son fáciles de operar desde Colombia.
 
 ## 3. Ponderación de fuentes
 
@@ -89,8 +112,8 @@ Antes de salir a prospectar startups externas, validamos el servicio con product
 | Fase | Dónde | Fuente principal | Meta |
 |---|---|---|---|
 | **0. Piloto interno** | Colombia | Productos de Makers | De 3 a 5 casos y un playbook |
-| **1. Colombia** | Colombia | Red propia + aceleradoras | Primeros clientes externos |
-| **2. Ola 2** | Perú, México, Chile | Aceleradoras + señales AI | Expandir con casos probados |
-| **3. Ola 3** | Ecuador, Panamá | Comunidades + data | Cubrir la región andina y Centroamérica |
+| **1. Ola 1** | Colombia, Chile | Red propia + aceleradoras | Primeros clientes externos |
+| **2. Ola 2** | México, Perú, Panamá, Ecuador | Aceleradoras + señales AI | Expandir con casos probados |
+| **3. Ola 3** | Ninguno con los pesos actuales | — | Se llena si cambian los pesos |
 
 En paralelo, desde la fase 0: la **vertical A** (PDFs de USD 5 a 15) crece la comunidad en toda Hispanoamérica.
