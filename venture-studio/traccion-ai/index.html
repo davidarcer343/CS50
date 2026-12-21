@@ -114,7 +114,7 @@
     <div class="stats">
       <div class="stat"><b>2</b><span>verticales: comunidad y conexión</span></div>
       <div class="stat"><b>6</b><span>tipos de fuente ponderados</span></div>
-      <div class="stat"><b>6</b><span>países evaluados</span></div>
+      <div class="stat"><b>8</b><span>países evaluados</span></div>
       <div class="stat"><b>Fase 0</b><span>pilotos con productos de Makers</span></div>
     </div>
   </section>
@@ -167,8 +167,8 @@
     <p class="lead">Los pilotos se hacen con productos de la comunidad Makers. Así validamos el servicio con confianza ya ganada y sin costo de adquisición, antes de prospectar afuera.</p>
     <div class="road">
       <div class="phase zero"><span class="dot"></span><div class="card"><span class="pill p-mint">Fase 0 · Ahora</span><h4>Piloto interno</h4><small>Colombia · productos Makers</small><p>De 3 a 5 productos que cumplan el ICP, conectados con corporativos de nuestra red. Resultado: casos de éxito y un playbook.</p></div></div>
-      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 1 · Ola 1</span><h4 id="w1names">Colombia, Chile</h4><small>Red propia + aceleradoras</small><p>Primeros clientes externos usando los casos de la fase 0 como argumento.</p></div></div>
-      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 2 · Ola 2</span><h4 id="w2names">México, Perú, Panamá, Ecuador</h4><small>Aceleradoras + señales AI</small><p>Expandir con el playbook probado y aliados locales.</p></div></div>
+      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 1 · Ola 1</span><h4 id="w1names">España, Colombia, Chile</h4><small>Red propia + aceleradoras</small><p>Primeros clientes externos usando los casos de la fase 0 como argumento.</p></div></div>
+      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 2 · Ola 2</span><h4 id="w2names">México, Perú, Argentina, Panamá, Ecuador</h4><small>Aceleradoras + señales AI</small><p>Expandir con el playbook probado y aliados locales.</p></div></div>
       <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 3 · Ola 3</span><h4 id="w3names">Ningún país con estos pesos</h4><small>Comunidades + data</small><p>Los países con menor puntaje, una vez probado el modelo.</p></div></div>
     </div>
     <p class="note">En paralelo, desde la fase 0: la vertical A (comunidad y PDFs) crece en toda Hispanoamérica. Las olas 2 y 3 se actualizan según los pesos de la sección de países.</p>
@@ -184,7 +184,7 @@
         <thead><tr><th>País</th><th>Internet (40 %)</th><th>LinkedIn: B2B (35 %)</th><th>Instagram: comunidad (25 %)</th><th>Puntaje 1–5</th></tr></thead>
         <tbody id="connBody"></tbody>
       </table>
-      <p class="note">Internet: DataReportal, Digital 2025 (enero de 2025). LinkedIn e Instagram: NapoleonCat, 2025 (el mes varía según el país). LinkedIn cuenta miembros registrados, no usuarios activos. Cada dato se compara con el mejor país (que recibe 5) y se promedia con los pesos indicados.</p>
+      <p class="note">Internet: DataReportal, Digital 2025 (enero de 2025); Argentina, vía Crónica citando DataReportal. LinkedIn e Instagram: NapoleonCat, 2025 (el mes varía según el país). LinkedIn cuenta miembros registrados, no usuarios activos. Cada dato se compara con el mejor país (que recibe 5) y se promedia con los pesos indicados.</p>
     </div>
     <div class="weigh">
       <div class="card sliders" id="cSliders"></div>
@@ -260,7 +260,9 @@ const COUNTRY_SOURCES = {
   MX:"500 Global, directorios y LinkedIn; buscar un aliado local",
   CL:"Startup Chile, Platanus",
   EC:"Por mapear: incubadoras universitarias y comunidades en Quito y Guayaquil",
-  PA:"Ciudad del Saber"
+  PA:"Ciudad del Saber",
+  ES:"Lanzadera, Wayra, South Summit (Madrid); cuidado con el RGPD al prospectar",
+  AR:"Endeavor Argentina, NXTP Ventures, comunidades de founders en Buenos Aires"
 };
 
 // Conectividad: % de la población. Internet: DataReportal Digital 2025 (ene 2025).
@@ -271,7 +273,9 @@ const CONN = {
   MX:{internet:83.3, linkedin:19.0, instagram:40.7},
   CL:{internet:94.1, linkedin:46.5, instagram:71.0},
   EC:{internet:83.7, linkedin:28.7, instagram:36.2},
-  PA:{internet:78.0, linkedin:32.3, instagram:58.6}
+  PA:{internet:78.0, linkedin:32.3, instagram:58.6},
+  ES:{internet:96.5, linkedin:49.6, instagram:58.4},
+  AR:{internet:90.0, linkedin:33.2, instagram:67.2}
 };
 const CONN_W = {internet:.40, linkedin:.35, instagram:.25};
 const CONN_MAX = Object.fromEntries(Object.keys(CONN_W).map(k => [k, Math.max(...Object.values(CONN).map(c => c[k]))]));
@@ -285,7 +289,9 @@ const countries = {
     {code:"MX",name:"México",s:[5,5,3,2]},
     {code:"CL",name:"Chile",s:[4,4,3,3]},
     {code:"EC",name:"Ecuador",s:[2,3,5,4]},
-    {code:"PA",name:"Panamá",s:[2,3,5,3]}
+    {code:"PA",name:"Panamá",s:[2,3,5,3]},
+    {code:"ES",name:"España",s:[5,5,2,2]},
+    {code:"AR",name:"Argentina",s:[4,3,3,3]}
   ].map(it => ({...it, s:[connScore(it.code), ...it.s]}))
 };
 
