@@ -1,6 +1,6 @@
 # Tracción AI: trafficker AI-first para startups B2B
 
-Nuevo plan del venture studio (reemplaza el trabajo anterior de Roomix). Etapa: **discovery**.
+Proyecto actual del venture studio. Etapa: **discovery**.
 
 **Idea:** se crean muchos productos, pero pocos llegan a ser comprados por empresas. Somos el puente entre las startups que buscan tracción y las empresas compradoras de nuestra red (30x y Makers).
 
