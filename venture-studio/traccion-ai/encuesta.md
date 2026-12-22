@@ -2,16 +2,18 @@
 
 > El cuestionario oficial es el documento "Encuesta diagnóstico emprendedores". Aquí están los cambios propuestos a partir del feedback del líder. **Falta aprobarlos.**
 
-## De 29 a 16 preguntas obligatorias
+## Se mantienen las 29 preguntas obligatorias
 
-| Bloque | Antes | Propuesta |
-|---|---|---|
-| Contexto | 10 | 6: B1, B2, B3, B4, B5 y B7. Salen B6, B8, B9 y B10 |
-| Ranking | 1 | 1 |
-| Profundización | 6 | 6: dos por cada uno de los tres primeros dolores |
-| Intentos, gasto e impacto | 12 | 3 tablas que preguntan por los tres dolores a la vez. T2 y T3 se unen con la opción "No gasté" |
+Decisión del 22 de diciembre de 2026: no se recorta la encuesta, porque en esta etapa vale más tener más información.
 
-El destino del gasto (parte de T3) pasa a la entrevista. C1 sigue opcional.
+| Bloque | Preguntas |
+|---|---|
+| Contexto | 10 |
+| Ranking | 1 |
+| Profundización | 6: dos por cada uno de los tres primeros dolores |
+| Intentos, gasto e impacto | 12 |
+
+C1 sigue opcional.
 
 ## Feedback y respuesta
 
@@ -19,7 +21,7 @@ El destino del gasto (parte de T3) pasa a la entrevista. C1 sigue opcional.
 |---|---|
 | B0 obligatorio | Nombre y **un** contacto, al final, para enviar el resultado. Incluye autorización de datos |
 | B2: simplificar | "Startup", "Empresa tradicional", "Trabajo por mi cuenta", "Otro", con un ejemplo corto |
-| B6: ¿eliminar? | Sí. En su lugar, un dolor de liquidez dentro del ranking |
+| B6: ¿eliminar? | No, se queda. Además, se propone un dolor de liquidez dentro del ranking |
 | Top 5 y profundizar en 3 | Sí. Los puestos 4 y 5 solo se cuentan |
 | Probar el orden | Primera prueba, en celular, antes de cualquier otra |
 | Selección múltiple | Sí, máximo dos causas |
@@ -34,7 +36,7 @@ El destino del gasto (parte de T3) pasa a la entrevista. C1 sigue opcional.
 
 ## Prueba antes de lanzar
 
-Cinco a diez personas de distintas etapas, en celular. Revisar que el orden se guarde bien, que tome cinco minutos o menos y que nadie se quede sin una opción que lo represente.
+Cinco a diez personas de distintas etapas, en celular. Revisar que el orden se guarde bien, medir cuánto tarda y en qué pregunta abandonan, y confirmar que nadie se quede sin una opción que lo represente.
 
 La encuesta **no mide disposición a pagar**. Eso lo prueban las ofertas del sprint.
 

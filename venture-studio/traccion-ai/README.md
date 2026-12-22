@@ -2,7 +2,7 @@
 
 Proyecto actual del venture studio. Etapa: **discovery, con encuestas a emprendedores**.
 
-**Idea:** encontrar el punto de presión que frena a un negocio, sea venta u operación, y traer el factor externo que falta. Nombre propuesto: **Válvula**.
+**Idea:** encontrar el punto de presión que frena a un negocio, sea venta u operación, y traer el factor externo que falta. Nombre por definir.
 
 | Archivo | Contenido |
 |---|---|

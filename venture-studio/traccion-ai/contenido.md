@@ -29,7 +29,7 @@ Cada negocio aparece solo con su permiso. Las comunidades de las sesiones están
 
 ## Mensajes listos
 
-**A una comunidad:** "Estamos preguntándoles a dueños de negocio qué los tiene trancados. Son unos cinco minutos y al final ves tu punto de presión y una acción para esta semana. ¿Lo compartes con tu comunidad? Te devolvemos un resumen de lo que más los frena, sin nombres."
+**A una comunidad:** "Estamos preguntándoles a dueños de negocio qué los tiene trancados. Al final ves tu punto de presión y una acción para esta semana. ¿Lo compartes con tu comunidad? Te devolvemos un resumen de lo que más los frena, sin nombres."
 
 **A un conocido:** "¿Qué dueño de negocio conoces que trabaje muchísimo y sienta que no avanza? Quiero ayudarle a ver dónde está trancado, gratis."
 

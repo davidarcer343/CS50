@@ -64,10 +64,11 @@ Embudo supuesto: 1.000 diagnósticos → 150 conversaciones u ofertas (15 %) →
 
 ## Nombre y marca
 
-Propuesta: **Válvula**, "Liberamos la presión". Alternativas: Géiser, Destranque y PSI. Falta verificar dominio, usuarios en redes y registro de marca por país.
+**Nombre por definir.** "Válvula" quedó descartado. Ideas sin decidir: Géiser, Destranque y PSI. Antes de elegir uno, verificar dominio, usuarios en redes y registro de marca por país.
 
 ## Qué queda abierto
 
+- Nombre.
 - Responsables de cada frente.
 - A qué negocios diríamos que no. Propuesta: a los que no pueden atender lo que les vamos a traer, salvo que su punto sea justamente capacidad.
 - Precio.
