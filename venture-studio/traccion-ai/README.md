@@ -1,13 +1,14 @@
-# Tracción AI: trafficker AI-first para pymes
+# Tracción AI: trafficker AI-first para negocios que están trancados
 
-Proyecto actual del venture studio. Etapa: **discovery, con encuestas a pymes**.
+Proyecto actual del venture studio. Etapa: **discovery, con encuestas a emprendedores**.
 
-**Idea:** ayudar a las pymes a pasar a la siguiente etapa de ventas, con inbound por redes, alianzas grandes, referidos y un acompañamiento largo. Las features se deciden según los dolores que aparezcan.
+**Idea:** encontrar el punto de presión que frena a un negocio, sea venta u operación, y traer el factor externo que falta. Nombre propuesto: **Válvula**.
 
 | Archivo | Contenido |
 |---|---|
-| [estrategia.md](estrategia.md) | **Estrategia vigente:** etapas, inbound, alianzas, referidos, retención y preguntas |
-| [encuesta.md](encuesta.md) | Encuesta y guion de entrevista |
+| [estrategia.md](estrategia.md) | **Estrategia vigente:** promesa, sistema, oferta, sprint de 90 días y marca |
+| [contenido.md](contenido.md) | Ganchos, calendario de tres semanas y mensajes |
+| [encuesta.md](encuesta.md) | Ajustes propuestos al cuestionario |
 
 ## Versión anterior (enfoque en startups B2B)
 
