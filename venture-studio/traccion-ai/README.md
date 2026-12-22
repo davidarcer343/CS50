@@ -1,14 +1,22 @@
-# Tracción AI: trafficker AI-first para startups B2B
+# Tracción AI: trafficker AI-first para negocios que están trancados
 
-Proyecto actual del venture studio. Etapa: **discovery**.
+Proyecto actual del venture studio. Etapa: **discovery, con encuestas a emprendedores**.
 
-**Idea:** se crean muchos productos, pero pocos llegan a ser comprados por empresas. Somos el puente entre las startups que buscan tracción y las empresas compradoras de nuestra red (30x y Makers).
-
-**Dos verticales:** (A) venta masiva de PDFs y guías de USD 5 a 15 por comunidad, como top of funnel, y (B) conexión con empresas compradoras.
+**Idea:** encontrar el punto de presión que frena a un negocio, sea venta u operación, y traer el factor externo que falta. Nombre por definir.
 
 | Archivo | Contenido |
 |---|---|
-| [icp.md](icp.md) | Perfil de cliente ideal, disparadores, anti-ICP y preguntas pendientes |
-| [fuentes.md](fuentes.md) | Mapa de fuentes para encontrar al ICP |
-| [priorizacion.md](priorizacion.md) | Por dónde empezar: ponderación de países y fuentes, y pilotos con productos de Makers |
-| [index.html](index.html) | Versión visual sencilla para la exposición (abrir en el navegador) |
+| [estrategia.md](estrategia.md) | **Estrategia vigente:** promesa, sistema, oferta, sprint de 90 días y marca |
+| [contenido.md](contenido.md) | Ganchos, calendario de tres semanas y mensajes |
+| [encuesta.md](encuesta.md) | Ajustes propuestos al cuestionario |
+
+## Versión anterior (enfoque en startups B2B)
+
+Se conserva como referencia. Si algo se contradice, manda `estrategia.md`.
+
+| Archivo | Contenido |
+|---|---|
+| [icp.md](icp.md) | ICP de startups B2B |
+| [fuentes.md](fuentes.md) | Mapa de fuentes para startups |
+| [priorizacion.md](priorizacion.md) | Ponderación de países y fuentes; los datos de conectividad siguen siendo útiles |
+| [index.html](index.html) | Página de la exposición, **todavía con el enfoque anterior** |

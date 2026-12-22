@@ -1,12 +1,12 @@
 # Venture Studio
 
-Proyecto actual: **[Tracción AI](traccion-ai/)**, un trafficker AI-first que conecta startups B2B con empresas compradoras. Lo hacemos con 30x y Makers y estamos en etapa discovery.
+Proyecto actual: **[Tracción AI](traccion-ai/)**, un trafficker AI-first que libera el punto de presión que frena a un negocio. Estamos en etapa discovery, con encuestas.
 
 | Archivo | Contenido |
 |---|---|
-| [traccion-ai/icp.md](traccion-ai/icp.md) | Perfil de cliente ideal y las dos verticales de negocio |
-| [traccion-ai/fuentes.md](traccion-ai/fuentes.md) | Mapa de fuentes para encontrar al ICP |
-| [traccion-ai/priorizacion.md](traccion-ai/priorizacion.md) | Ponderación por país y fuente; pilotos con productos de Makers |
-| [traccion-ai/index.html](traccion-ai/index.html) | Versión visual para la exposición |
+| [traccion-ai/estrategia.md](traccion-ai/estrategia.md) | Estrategia vigente y sprint de 90 días |
+| [traccion-ai/contenido.md](traccion-ai/contenido.md) | Ganchos, calendario y mensajes |
+| [traccion-ai/encuesta.md](traccion-ai/encuesta.md) | Ajustes propuestos al cuestionario |
+| [traccion-ai/README.md](traccion-ai/README.md) | Índice completo, incluida la versión anterior para startups B2B |
 
 > El trabajo anterior (PropTech / Roomix) se eliminó en diciembre de 2026 y sigue disponible en el historial de git.
