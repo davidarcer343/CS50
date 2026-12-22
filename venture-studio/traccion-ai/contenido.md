@@ -1,6 +1,7 @@
 # Contenido e inbound: primeras tres semanas
 
-> Llamada única: **comenta PRESIÓN** y te mandamos tu diagnóstico. En LinkedIn se responde a mano y con el enlace.
+> Objetivo: que pymes, fundadores y negocios **entren y sean parte** del trafficker AI-first. El contenido no pide llenar la encuesta.
+> Llamada única: **comenta PRESIÓN** y te contamos cómo entrar. En LinkedIn se responde a mano.
 
 ## Los 10 frenos
 
@@ -21,7 +22,7 @@
 
 | Semana | Instagram, TikTok y Shorts | LinkedIn, cada uno | En vivo |
 |---|---|---|---|
-| **7 a 13 ene** | Frenos 1, 2 y 3 · Día 1 en público | Por qué hacemos esto · invitación a la encuesta | Destrancamos tres negocios de 30x |
+| **7 a 13 ene** | Frenos 1, 2 y 3 · Día 1 en público | Por qué hacemos esto · invitación a ser parte | Destrancamos tres negocios de 30x |
 | **14 a 20 ene** | Frenos 4 a 6 · un negocio real · avance del sprint | Documento con los cuatro puntos de presión · una historia | Tres negocios de Makers |
 | **21 a 27 ene** | Frenos 7 a 10 · primer dato, si hay suficientes respuestas | Primer aprendizaje · qué salió mal | Tres de Fundraising School |
 
@@ -29,14 +30,14 @@ Cada negocio aparece solo con su permiso. Las comunidades de las sesiones están
 
 ## Mensajes listos
 
-**A una comunidad:** "Estamos preguntándoles a dueños de negocio qué los tiene trancados. Al final ves tu punto de presión y una acción para esta semana. ¿Lo compartes con tu comunidad? Te devolvemos un resumen de lo que más los frena, sin nombres."
+**A una comunidad, para la encuesta (no va en redes):** "Estamos preguntándoles a dueños de negocio qué los tiene trancados. Al final ves tu punto de presión y una acción para esta semana. ¿Lo compartes con tu comunidad? Te devolvemos un resumen de lo que más los frena, sin nombres."
 
 **A un conocido:** "¿Qué dueño de negocio conoces que trabaje muchísimo y sienta que no avanza? Quiero ayudarle a ver dónde está trancado, gratis."
 
-**Respuesta a PRESIÓN:** "Aquí está tu diagnóstico: [enlace]. Cuando termines, cuéntame qué salió en primer lugar y te digo por dónde empezaría."
+**Respuesta a PRESIÓN:** "Estamos armando un trafficker AI-first con dueños de negocio como tú. Al entrar, lo primero es encontrar tu punto de presión y darte una acción para esta semana. ¿Qué es lo que más te tiene trancado hoy?"
 
 **Oferta después del diagnóstico:** "Tu punto es [punto]. Puedes resolverlo con el kit de USD [x], o lo hacemos contigo en el sprint por USD [x] al mes. ¿Cuál te sirve?"
 
 ## Qué medimos por canal
 
-Diagnósticos terminados, conversaciones, pagos y horas invertidas. Vistas y seguidores ayudan a escoger ganchos, pero no deciden dónde invertir.
+Negocios que entran, conversaciones, pagos y horas invertidas. Vistas y seguidores ayudan a escoger ganchos, pero no deciden dónde invertir.

@@ -9,7 +9,7 @@ El negocio ya tiene fuerza y le falta una salida. Encontramos su **punto de pres
 
 ## Para quién
 
-Todos: startups y empresas tradicionales, en cualquier país. La entrada es una sola; el mensaje se separa por dolor.
+Todos: startups y empresas tradicionales, en cualquier país. La invitación es una sola, ser parte del trafficker; el mensaje se separa por dolor.
 
 | Punto | Dolores de la encuesta | Módulos posibles |
 |---|---|---|
@@ -22,13 +22,15 @@ El dolor de liquidez propuesto en [encuesta.md](encuesta.md) se ubica cuando hay
 
 ## Sistema
 
-**Atraer → diagnosticar → demostrar en vivo → ofrecer → multiplicar.** Todo canal lleva al mismo diagnóstico y el ticket va al final.
+**Atraer → diagnosticar → demostrar en vivo → ofrecer → multiplicar.** El ticket va al final.
+
+**Las redes no son para llenar la encuesta.** El inbound busca que pymes, fundadores y negocios tradicionales **entren y sean parte** del trafficker AI-first. El diagnóstico es lo primero que reciben al entrar. La encuesta es investigación aparte y se reparte por comunidades y contacto directo.
 
 | Canal | Papel |
 |---|---|
 | Comunidades (30x, Makers, Fundraising School) | Tracción inicial y pilotos |
-| Instagram, TikTok y Shorts | Alcance, con cuatro series fijas |
-| LinkedIn | Founders y aliados, desde los tres perfiles personales |
+| Instagram, TikTok y Shorts | Alcance e invitación a entrar, con cuatro series fijas |
+| LinkedIn | Que founders entren y que lleguen aliados, desde los tres perfiles personales |
 | Referidos | Negocios tradicionales y confianza |
 | Aliados grandes, desde marzo | Escala, con el informe de la encuesta como entrada |
 
@@ -69,6 +71,7 @@ Embudo supuesto: 1.000 diagnósticos → 150 conversaciones u ofertas (15 %) →
 ## Qué queda abierto
 
 - Nombre.
+- Qué significa exactamente "ser parte": comunidad gratuita, lista de acceso o cliente que paga.
 - Responsables de cada frente.
 - A qué negocios diríamos que no. Propuesta: a los que no pueden atender lo que les vamos a traer, salvo que su punto sea justamente capacidad.
 - Precio.

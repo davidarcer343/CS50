@@ -31,7 +31,7 @@ C1 sigue opcional.
 ## Lo que agregaríamos
 
 - **Dolor nuevo:** "No tengo caja para operar o crecer". Hoy caería en "Otro".
-- **Origen:** un enlace distinto por comunidad, red o referido. No agrega preguntas.
+- **Origen:** un enlace distinto por comunidad o contacto directo. No se promociona en redes: ahí invitamos a ser parte del trafficker. No agrega preguntas.
 - **Resultado:** al terminar, mostrar el punto de presión y una acción.
 
 ## Prueba antes de lanzar

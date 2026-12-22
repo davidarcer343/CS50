@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tracción AI: ICP, fuentes y priorización</title>
-<meta name="claude:search" content="Página de discovery de un servicio AI-first de tracción B2B para startups de habla hispana. Muestra el perfil de cliente ideal, un flujo animado desde las fuentes hasta los casos de éxito, la hoja de ruta por olas y rankings ponderados de países y fuentes con sliders. Tema oscuro, al estilo de un pitch o un tablero de estrategia go-to-market.">
-<meta name="description" content="ICP, mapa de fuentes y priorización por país para un servicio AI-first de tracción B2B para startups.">
+<title>Tracción AI: estrategia y sprint</title>
+<meta name="claude:search" content="Página de estrategia de un servicio AI-first que encuentra el punto de presión que frena a un negocio. Muestra cuatro puntos de presión, un flujo interactivo de cinco pasos, la oferta, un sprint de 90 días con metas y la encuesta. Tema oscuro, al estilo de un pitch o un plan go-to-market.">
+<meta name="description" content="Estrategia para liberar el punto de presión que frena a un negocio: diagnóstico, oferta y sprint de 90 días.">
 
 <style>
   :root{
@@ -69,29 +69,16 @@
   .phase small{color:var(--muted)}
   @media(max-width:800px){.road{grid-template-columns:1fr 1fr}.road:before{display:none}}
 
-  /* Ponderación */
-  .weigh{display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:24px}
-  @media(max-width:800px){.weigh{grid-template-columns:1fr}}
-  .sliders label{display:block;margin-bottom:16px;font-size:.88rem}
-  .sliders .row{display:flex;justify-content:space-between;margin-bottom:6px}
-  .sliders .row b{font-variant-numeric:tabular-nums;color:var(--blue)}
-  input[type=range]{width:100%;accent-color:var(--blue)}
-  button{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;font-size:.85rem}
-  button:hover{color:var(--ink);border-color:var(--muted)}
-  .rank{position:relative}
-  .item{position:absolute;left:0;right:0;height:52px;display:grid;grid-template-columns:28px 44px 1fr 54px 66px;gap:10px;align-items:center;padding:0 12px;border-radius:10px;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .2s;cursor:default}
-  .item.click{cursor:pointer} .item.click:hover,.item.sel{background:var(--panel2)}
-  .item .pos{color:var(--muted);font-variant-numeric:tabular-nums}
-  .code{font-size:.72rem;font-weight:700;letter-spacing:.05em;padding:3px 0;text-align:center;border-radius:6px;background:var(--panel2);border:1px solid var(--line)}
   .bar{height:10px;border-radius:99px;background:var(--panel2);overflow:hidden}
-  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--mint));transition:width .5s}
-  .name{font-size:.9rem;margin-bottom:4px}
-  .score{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
-  .wave{font-size:.7rem;font-weight:700;text-align:center;padding:3px 0;border-radius:99px}
-  .w1{background:rgba(94,224,168,.15);color:var(--mint)} .w2{background:rgba(122,162,255,.15);color:var(--blue)} .w3{background:rgba(139,149,168,.15);color:var(--muted)}
-  .note{color:var(--muted);font-size:.82rem;margin-top:12px}
-  .csrc{margin-top:16px}
-  .csrc h3 span{color:var(--muted);font-weight:400}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--mint))}
+  .funnel{display:grid;grid-template-columns:240px 1fr 60px;gap:12px;align-items:center;margin:12px 0;font-size:.92rem}
+  .funnel b{text-align:right;font-variant-numeric:tabular-nums}
+  .note{color:var(--muted);font-size:.85rem;margin:12px 0 0}
+  .txt{margin:0;color:#c9d1de}
+  .scroll{overflow-x:auto}
+  section{scroll-margin-top:0}
+  .node:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+  @media(max-width:600px){.road{grid-template-columns:1fr}.funnel{grid-template-columns:1fr 60px}.funnel .bar{grid-column:1/-1;grid-row:2}.flow{overflow-x:auto}.flow svg{min-width:640px}}
 
   table{width:100%;border-collapse:collapse;font-size:.92rem}
   th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -105,283 +92,146 @@
 <body>
 <nav><div class="in">
   <b>Tracción AI</b>
-  <a href="#flujo">Flujo</a><a href="#ruta">Hoja de ruta</a><a href="#paises">Países</a><a href="#fuentes">Fuentes</a><a href="#icp">ICP</a><a href="#pendientes">Pendientes</a>
+  <a href="#puntos">Puntos de presión</a><a href="#sistema">Sistema</a><a href="#oferta">Oferta</a><a href="#sprint">Sprint</a><a href="#encuesta">Encuesta</a><a href="#pendientes">Pendientes</a>
 </div></nav>
 
 <main>
   <section>
-    <div class="eyebrow">Venture studio · Discovery · con 30x y Makers</div>
-    <h1>De producto creado a <span>producto comprado</span>.</h1>
-    <p class="lead">Se crean más productos que nunca, pero pocos llegan a ser comprados por empresas. Somos un trafficker AI-first: el puente entre las startups que buscan tracción y las empresas compradoras de nuestra red.</p>
-    <div class="icp"><strong>ICP:</strong> startups de habla hispana en bootstrap o pre-seed, con un producto de software o servicio funcional y probado, que no tienen el relacionamiento para conseguir sus primeros clientes B2B.</div>
+    <div class="eyebrow">Venture studio · Discovery</div>
+    <h1>Liberamos la presión que <span>frena a un negocio</span>.</h1>
+    <p class="lead">El negocio ya tiene fuerza y le falta una salida. Encontramos su punto de presión, sea venta u operación, y traemos el factor externo que falta: un canal, un proceso, una automatización o una conexión.</p>
+    <div class="icp"><strong>Para quién:</strong> startups y empresas tradicionales, en cualquier país. La invitación es una sola, ser parte del trafficker AI-first; el mensaje cambia según el dolor.</div>
     <div class="stats">
-      <div class="stat"><b>2</b><span>verticales: comunidad y conexión</span></div>
-      <div class="stat"><b>6</b><span>tipos de fuente ponderados</span></div>
-      <div class="stat"><b>8</b><span>países evaluados</span></div>
-      <div class="stat"><b>Fase 0</b><span>pilotos con productos de Makers</span></div>
+      <div class="stat"><b>4</b><span>puntos de presión</span></div>
+      <div class="stat"><b>10</b><span>dolores en la encuesta</span></div>
+      <div class="stat"><b>90 días</b><span>de sprint, desde el 7 de enero de 2027</span></div>
+      <div class="stat"><b>30</b><span>negocios pagando, como meta</span></div>
     </div>
   </section>
 
-  <section id="flujo">
-    <div class="eyebrow">01 · Flujo</div>
-    <h2>Cómo se mueve una startup por el sistema</h2>
-    <p class="lead">Haz clic en cada paso para ver el detalle.</p>
+  <section id="puntos">
+    <div class="eyebrow">01 · Puntos de presión</div>
+    <h2>¿Dónde está trancado el negocio?</h2>
+    <p class="lead">Cada dolor cae en uno de cuatro puntos. Ese punto define qué módulo activamos.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">
+      <div class="card"><span class="pill p-blue">Oferta</span><h3>Lo que vende no convence todavía</h3><ul><li>No hay evidencia de demanda</li><li>El producto no está listo</li><li>Lo prueban y no pagan</li></ul><p class="note">Módulos posibles: prueba de demanda, precio, oferta.</p></div>
+      <div class="card"><span class="pill p-mint">Demanda</span><h3>No llegan clientes nuevos</h3><ul><li>Solo compran los contactos</li><li>El canal sale caro</li></ul><p class="note">Módulos posibles: contenido, pauta, alianzas, referidos.</p></div>
+      <div class="card"><span class="pill p-amber">Cierre</span><h3>Llegan, pero no compran o no vuelven</h3><ul><li>Interesados que no cierran</li><li>Clientes que no repiten</li></ul><p class="note">Módulos posibles: seguimiento, WhatsApp, recompra.</p></div>
+      <div class="card"><span class="pill p-red">Capacidad</span><h3>La operación no da para más</h3><ul><li>Todo pasa por el dueño</li><li>Los procesos son lentos</li><li>No puede atender más clientes</li></ul><p class="note">Módulos posibles: procesos, automatización, agentes de AI.</p></div>
+    </div>
+  </section>
+
+  <section id="sistema">
+    <div class="eyebrow">02 · Sistema</div>
+    <h2>Las redes invitan a ser parte</h2>
+    <p class="lead">El inbound busca que pymes y fundadores entren al trafficker. Primero ayudamos y la oferta va después. Haz clic en cada paso para ver el detalle.</p>
     <div class="card flow">
-      <svg viewBox="0 0 1000 420" role="img" aria-label="Flujo desde las fuentes hasta el caso de éxito, con la vertical de comunidad como loop">
-        <defs>
-          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5a6a8e"/></marker>
-        </defs>
-        <path id="e1" class="edge flowing" d="M170 70 H213" marker-end="url(#ar)"/>
-        <path id="e2" class="edge flowing" d="M365 70 H408" marker-end="url(#ar)"/>
-        <path id="e3" class="edge flowing" d="M560 70 H603" marker-end="url(#ar)"/>
-        <path id="e4" class="edge flowing" d="M755 70 H798" marker-end="url(#ar)"/>
-        <path id="e5" class="edge flowing" d="M875 100 V188" marker-end="url(#ar)"/>
-        <path id="e6" class="edge flowing" d="M800 220 H757" marker-end="url(#ar)"/>
-        <path id="e7" class="edge flowing" d="M680 250 V360 H562" marker-end="url(#ar)"/>
-        <path id="e8" class="edge" d="M468 100 V328" marker-end="url(#ar)"/>
-        <path id="e9" class="edge" d="M502 330 V102" marker-end="url(#ar)" stroke-dasharray="4 4"/>
-        <path id="e10" class="edge flowing" d="M410 360 H95 V102" marker-end="url(#ar)"/>
-
-        <text class="elabel" x="582" y="58" text-anchor="middle">califica</text>
-        <text class="elabel" x="460" y="210" text-anchor="end">aún no califica</text>
-        <text class="elabel" x="510" y="210">madura</text>
-        <text class="elabel" x="688" y="310">contenido</text>
-        <text class="elabel" x="250" y="380" text-anchor="middle">inbound: la comunidad trae nuevas startups</text>
-
-        <circle r="5" fill="var(--mint)"><animateMotion dur="5s" repeatCount="indefinite" path="M95 70 H875 V220 H680 V360 H410 H95 V70"/></circle>
-        <circle r="5" fill="var(--blue)"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite" path="M95 70 H875 V220 H680 V360 H410 H95 V70"/></circle>
-
-        <g class="node" data-k="fuentes"><rect x="20" y="40" width="150" height="60" rx="10" stroke="var(--blue)"/><text x="95" y="67">Fuentes</text><text class="sub" x="95" y="85">6 tipos, ponderadas</text></g>
-        <g class="node" data-k="ai"><rect x="215" y="40" width="150" height="60" rx="10" stroke="var(--blue)"/><text x="290" y="67">Detección AI</text><text class="sub" x="290" y="85">señales y enriquecimiento</text></g>
-        <g class="node" data-k="calif"><rect x="410" y="40" width="150" height="60" rx="10" stroke="var(--blue)"/><text x="485" y="67">Calificación</text><text class="sub" x="485" y="85">checklist del ICP</text></g>
-        <g class="node" data-k="b"><rect x="605" y="40" width="150" height="60" rx="10" stroke="var(--mint)"/><text x="680" y="67">B · Conexión</text><text class="sub" x="680" y="85">cobro por resultado</text></g>
-        <g class="node" data-k="match"><rect x="800" y="40" width="150" height="60" rx="10" stroke="var(--mint)"/><text x="875" y="67">Match</text><text class="sub" x="875" y="85">con comprador</text></g>
-        <g class="node" data-k="piloto"><rect x="800" y="190" width="150" height="60" rx="10" stroke="var(--mint)"/><text x="875" y="217">Piloto</text><text class="sub" x="875" y="235">fase 0: productos Makers</text></g>
-        <g class="node" data-k="caso"><rect x="605" y="190" width="150" height="60" rx="10" stroke="var(--mint)"/><text x="680" y="217">Caso de éxito</text><text class="sub" x="680" y="235">prueba de tracción</text></g>
-        <g class="node" data-k="a"><rect x="410" y="330" width="150" height="60" rx="10" stroke="var(--amber)"/><text x="485" y="357">A · Comunidad</text><text class="sub" x="485" y="375">PDFs de USD 5 a 15</text></g>
+      <svg viewBox="0 0 1000 190" role="group" aria-label="Atraer, diagnosticar, demostrar, ofrecer y multiplicar; los referidos vuelven a atraer">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5a6a8e"/></marker></defs>
+        <path class="edge flowing" d="M180 60 H213" marker-end="url(#ar)"/>
+        <path class="edge flowing" d="M375 60 H408" marker-end="url(#ar)"/>
+        <path class="edge flowing" d="M570 60 H603" marker-end="url(#ar)"/>
+        <path class="edge flowing" d="M765 60 H798" marker-end="url(#ar)"/>
+        <path class="edge flowing" d="M880 90 V145 H100 V93" marker-end="url(#ar)"/>
+        <text class="elabel" x="490" y="168" text-anchor="middle">referidos y casos traen nuevos negocios</text>
+        <g class="node on" data-k="atraer" tabindex="0" role="button"><rect x="20" y="30" width="160" height="60" rx="10" stroke="var(--blue)"/><text x="100" y="57">Atraer</text><text class="sub" x="100" y="75">redes, comunidades</text></g>
+        <g class="node" data-k="diagnosticar" tabindex="0" role="button"><rect x="215" y="30" width="160" height="60" rx="10" stroke="var(--blue)"/><text x="295" y="57">Diagnosticar</text><text class="sub" x="295" y="75">su punto de presión</text></g>
+        <g class="node" data-k="demostrar" tabindex="0" role="button"><rect x="410" y="30" width="160" height="60" rx="10" stroke="var(--blue)"/><text x="490" y="57">Demostrar</text><text class="sub" x="490" y="75">sesión en vivo</text></g>
+        <g class="node" data-k="ofrecer" tabindex="0" role="button"><rect x="605" y="30" width="160" height="60" rx="10" stroke="var(--mint)"/><text x="685" y="57">Ofrecer</text><text class="sub" x="685" y="75">kit o sprint</text></g>
+        <g class="node" data-k="multiplicar" tabindex="0" role="button"><rect x="800" y="30" width="160" height="60" rx="10" stroke="var(--mint)"/><text x="880" y="57">Multiplicar</text><text class="sub" x="880" y="75">referidos y aliados</text></g>
       </svg>
-      <div class="detail" id="detail"><b>Fuentes</b><span>Seis tipos de fuente ponderados: red propia, aceleradoras, señales de intención, comunidades, directorios e inbound.</span></div>
+      <div class="detail" id="detail" aria-live="polite"></div>
     </div>
+    <div class="card scroll" style="margin-top:16px"><table>
+      <thead><tr><th>Canal</th><th>Papel</th></tr></thead>
+      <tbody>
+        <tr><td>Comunidades (30x, Makers, Fundraising School)</td><td>Tracción inicial y pilotos</td></tr>
+        <tr><td>Instagram, TikTok y Shorts</td><td>Alcance e invitación a entrar</td></tr>
+        <tr><td>LinkedIn</td><td>Que founders entren y que lleguen aliados</td></tr>
+        <tr><td>Referidos</td><td>Negocios tradicionales y confianza</td></tr>
+        <tr><td>Aliados grandes, desde marzo</td><td>Escala, con el informe de la encuesta como entrada</td></tr>
+      </tbody></table></div>
   </section>
 
-  <section id="ruta">
-    <div class="eyebrow">02 · Hoja de ruta</div>
-    <h2>Primero pilotamos en casa y luego salimos por olas</h2>
-    <p class="lead">Los pilotos se hacen con productos de la comunidad Makers. Así validamos el servicio con confianza ya ganada y sin costo de adquisición, antes de prospectar afuera.</p>
+  <section id="oferta">
+    <div class="eyebrow">03 · Oferta</div>
+    <h2>Tres pasos, de gratis a acompañamiento</h2>
+    <p class="lead">Los precios son supuestos que vamos a probar durante el sprint.</p>
+    <div class="grid">
+      <div class="card"><span class="pill p-blue">Gratis</span><h3>Diagnóstico y sesión en vivo</h3><p class="txt">Recibe su punto de presión y una acción para esta semana.</p></div>
+      <div class="card"><span class="pill p-amber">USD 5 a 15</span><h3>Kit del dolor</h3><p class="txt">Guía, plantillas y prompts para resolverlo por su cuenta.</p></div>
+      <div class="card"><span class="pill p-mint">USD 99, 199 y 349 al mes</span><h3>Sprint híbrido</h3><p class="txt">Trabajo a mano más AI, con una meta y un número. Probamos cada precio con diez ofertas.</p></div>
+    </div>
+    <div class="icp"><strong>Por qué se quedan:</strong> al liberar un punto aparece el siguiente, y ya conocemos el negocio. Siempre pueden llevarse sus datos y sus cuentas.</div>
+  </section>
+
+  <section id="sprint">
+    <div class="eyebrow">04 · Sprint de 90 días</div>
+    <h2>Del 7 de enero al 6 de abril de 2027</h2>
+    <p class="lead">Cada fase tiene una señal que nos dice si avanzamos.</p>
     <div class="road">
-      <div class="phase zero"><span class="dot"></span><div class="card"><span class="pill p-mint">Fase 0 · Ahora</span><h4>Piloto interno</h4><small>Colombia · productos Makers</small><p>De 3 a 5 productos que cumplan el ICP, conectados con corporativos de nuestra red. Resultado: casos de éxito y un playbook.</p></div></div>
-      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 1 · Ola 1</span><h4 id="w1names">España, Colombia, Chile</h4><small>Red propia + aceleradoras</small><p>Primeros clientes externos usando los casos de la fase 0 como argumento.</p></div></div>
-      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 2 · Ola 2</span><h4 id="w2names">México, Perú, Argentina, Panamá, Ecuador</h4><small>Aceleradoras + señales AI</small><p>Expandir con el playbook probado y aliados locales.</p></div></div>
-      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 3 · Ola 3</span><h4 id="w3names">Ningún país con estos pesos</h4><small>Comunidades + data</small><p>Los países con menor puntaje, una vez probado el modelo.</p></div></div>
+      <div class="phase zero"><span class="dot"></span><div class="card"><span class="pill p-mint">Ahora</span><h4>Preparación</h4><small>Antes del 7 de enero</small><p>Probar la encuesta, cerrar el nombre, abrir perfiles y grabar cinco videos.</p><p><b>Señal:</b> encuesta lista</p></div></div>
+      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 1</span><h4>Escuchar</h4><small>7 a 27 de enero</small><p>Encuesta, diez pilotos a mano y publicar contenido.</p><p><b>Señal:</b> 200 respuestas</p></div></div>
+      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 2</span><h4>Probar</h4><small>28 de enero a 10 de marzo</small><p>Primer módulo, informe de la encuesta y prueba de precios.</p><p><b>Señal:</b> 6 negocios pagando</p></div></div>
+      <div class="phase"><span class="dot"></span><div class="card"><span class="pill p-blue">Fase 3</span><h4>Crecer</h4><small>11 de marzo a 6 de abril</small><p>Doblar el mejor canal, pauta y un aliado grande.</p><p><b>Señal:</b> 30 negocios pagando</p></div></div>
     </div>
-    <p class="note">En paralelo, desde la fase 0: la vertical A (comunidad y PDFs) crece en toda Hispanoamérica. Las olas 2 y 3 se actualizan según los pesos de la sección de países.</p>
-  </section>
-
-  <section id="paises">
-    <div class="eyebrow">03 · Ponderación de países</div>
-    <h2>¿Dónde empezamos a prospectar?</h2>
-    <p class="lead">Contactos se consiguen en todos lados. Lo que más pesa es qué tan conectada está la población para penetrar con esto. Mueve los pesos y el ranking se recalcula; haz clic en un país para ver por qué fuentes empezar ahí.</p>
     <div class="card" style="margin-top:20px">
-      <h3>Conectividad de la población <span style="color:var(--muted);font-weight:400">· datos reales, % de la población</span></h3>
-      <table>
-        <thead><tr><th>País</th><th>Internet (40 %)</th><th>LinkedIn: B2B (35 %)</th><th>Instagram: comunidad (25 %)</th><th>Puntaje 1–5</th></tr></thead>
-        <tbody id="connBody"></tbody>
-      </table>
-      <p class="note">Internet: DataReportal, Digital 2025 (enero de 2025); Argentina, vía Crónica citando DataReportal. LinkedIn e Instagram: NapoleonCat, 2025 (el mes varía según el país). LinkedIn cuenta miembros registrados, no usuarios activos. Cada dato se compara con el mejor país (que recibe 5) y se promedia con los pesos indicados.</p>
-    </div>
-    <div class="weigh">
-      <div class="card sliders" id="cSliders"></div>
-      <div class="card"><div class="rank" id="cRank"></div><div class="csrc" id="cSrc"></div></div>
-    </div>
-    <p class="note">La conectividad sale de datos reales. Ecosistema, compradores, facilidad operativa y costo (1 a 5) siguen siendo hipótesis del equipo para discutir. Olas: 4 o más es la ola 1, entre 3 y 4 la ola 2, y menos de 3 la ola 3.</p>
-  </section>
-
-  <section id="fuentes">
-    <div class="eyebrow">04 · Ponderación de fuentes</div>
-    <h2>¿Con qué fuente empezamos?</h2>
-    <p class="lead">No todas las fuentes valen igual. Este ranking aplica a la vertical B (conexión). El inbound queda último aquí, pero es el motor de la vertical A.</p>
-    <div class="weigh">
-      <div class="card sliders" id="sSliders"></div>
-      <div class="card"><div class="rank" id="sRank"></div></div>
+      <h3>Embudo supuesto</h3>
+      <div class="funnel"><span>Diagnósticos</span><div class="bar"><i style="width:100%"></i></div><b>1.000</b></div>
+      <div class="funnel"><span>Conversaciones u ofertas (15 %)</span><div class="bar"><i style="width:15%"></i></div><b>150</b></div>
+      <div class="funnel"><span>Pagos (20 %)</span><div class="bar"><i style="width:3%"></i></div><b>30</b></div>
+      <p class="note">Cambiamos la idea si hay menos de 3 pagos en las primeras 30 ofertas a negocios con el dolor. Arreglamos el servicio si compran y su número no mejora.</p>
     </div>
   </section>
 
-  <section id="icp">
-    <div class="eyebrow">05 · ICP y verticales</div>
-    <h2>A quién atendemos y cómo</h2>
-    <div class="grid">
-      <div class="card"><span class="pill p-blue">Perfil</span><h3>La startup</h3><ul><li>Producto funcional, probado y con investigación de mercado</li><li>Bootstrap o pre-seed</li><li>Foco en B2B; software y servicios</li><li>Agnósticos de vertical</li><li>Mundo hispanohablante; compradores en cualquier mercado</li></ul></div>
-      <div class="card"><span class="pill p-blue">Disparadores</span><h3>Por qué nos busca ahora</h3><ul><li>Producto listo, sin clientes B2B</li><li>Preparando una ronda</li><li>Recién graduada de una aceleradora</li></ul></div>
-      <div class="card"><span class="pill p-red">Anti-ICP</span><h3>A quién no atendemos</h3><ul><li>Ideas sin producto (solo en la vertical B)</li><li>Hardware y marketplaces</li><li>Casinos y apuestas</li><li>Alcohol o drogas, salvo healthtech</li><li>Startups ya consolidadas</li></ul></div>
-    </div>
-    <div class="grid">
-      <div class="card"><span class="pill p-amber">Vertical A · Top of funnel</span><h3>Venta masiva por comunidad</h3><ul><li>PDFs y guías de USD 5 a 15 (nombre por definir)</li><li>Alto volumen, vía Instagram</li><li>ICP amplio: cualquier persona del mundo startup</li></ul></div>
-      <div class="card"><span class="pill p-mint">Vertical B · Fondo del embudo</span><h3>Conexión con compradores</h3><ul><li>Puente con la red 30x / Makers</li><li>Cobro por resultado (posible equity)</li><li>Pocas startups, ICP estricto</li></ul></div>
+  <section id="encuesta">
+    <div class="eyebrow">05 · Encuesta</div>
+    <h2>29 preguntas, porque ahora vale más la información</h2>
+    <p class="lead">La persona ordena sus dolores y profundizamos en los tres primeros. Es investigación aparte: se reparte por comunidades y contacto directo, no por redes. Tampoco mide si pagaría: eso lo prueban las ofertas del sprint.</p>
+    <div class="stats">
+      <div class="stat"><b>10</b><span>de contexto</span></div>
+      <div class="stat"><b>1</b><span>de ranking de dolores</span></div>
+      <div class="stat"><b>6</b><span>de profundización</span></div>
+      <div class="stat"><b>12</b><span>de intentos, gasto e impacto</span></div>
     </div>
   </section>
 
   <section id="pendientes">
     <div class="eyebrow">06 · Pendiente</div>
-    <h2>Para la reunión</h2>
+    <h2>Lo que falta decidir</h2>
     <div class="card todo"><ul>
-      <li>Modelo de cobro: por resultado, mix con equity o según el acompañamiento</li>
-      <li>Capacidad de pago del ICP</li>
-      <li>Vertical A: nombre, catálogo y precio exacto (USD 5 a 15)</li>
-      <li>Cuáles productos de Makers entran a la fase 0 y con qué corporativos</li>
-      <li>Validar los puntajes por país con datos reales</li>
-      <li>Decisor: ¿solo founders técnicos o cualquier founder?</li>
-      <li>Evidencia mínima de "producto validado" y tope superior del ICP</li>
+      <li>Nombre, con dominio, redes y registro de marca verificados</li>
+      <li>Qué significa "ser parte": comunidad gratuita, lista de acceso o cliente que paga</li>
+      <li>Responsables de cada frente</li>
+      <li>A qué negocios diríamos que no</li>
+      <li>Precio</li>
+      <li>Ajustes de redacción de la encuesta y prueba con cinco a diez personas</li>
+      <li>Revisión legal de la autorización de datos en cada país</li>
     </ul></div>
   </section>
 
-  <footer>Hipótesis en etapa discovery. Detalle en icp.md, fuentes.md y priorizacion.md. Los nombres de programas y eventos están por verificar.</footer>
+  <footer>Hipótesis en etapa discovery; las metas y los precios son supuestos. Detalle en estrategia.md, contenido.md y encuesta.md.</footer>
 </main>
 
 <script>
 const DETAIL = {
-  fuentes:["Fuentes","Seis tipos de fuente ponderados: red propia, aceleradoras, señales de intención, comunidades, directorios e inbound."],
-  ai:["Detección AI","Monitoreamos señales (lanzamientos, demo days, rondas) y enriquecemos los datos para priorizar a quién contactar primero."],
-  calif:["Calificación","Checklist del ICP: producto funcional, investigación de mercado, bootstrap o pre-seed, B2B, software o servicio, hispanohablante y sector permitido. Si no califica todavía, va a la comunidad."],
-  b:["B · Conexión","Somos el puente con empresas compradoras de la red 30x / Makers y de nuestras bases de datos. Cobro por resultado; el mix con equity está por definir."],
-  match:["Match con comprador","Cruzamos el producto con corporativos según industria y problema que resuelve."],
-  piloto:["Piloto","Primera prueba real con el comprador. En la fase 0 los pilotos se hacen con productos de la comunidad Makers, en Colombia."],
-  caso:["Caso de éxito","Resultados medibles: reuniones, pilotos y tiempo hasta el primer sí. Se convierte en argumento de venta y en contenido para la comunidad."],
-  a:["A · Comunidad","PDFs y guías de USD 5 a 15 en Instagram. Educa, genera ingresos desde el inicio y trae nuevas startups (inbound). Quien madura y califica pasa a la conexión."]
+  atraer:["Atraer","Contenido que nombra el dolor del dueño, comunidades aliadas y referidos. Una sola llamada: comenta PRESIÓN y te contamos cómo ser parte."],
+  diagnosticar:["Diagnosticar","Es lo primero que recibe quien entra: ubicamos su negocio en uno de los cuatro puntos y le damos una acción concreta."],
+  demostrar:["Demostrar en vivo","Destrancamos negocios reales en sesiones con comunidades, siempre con su permiso."],
+  ofrecer:["Ofrecer","El kit para resolverlo por su cuenta, o el sprint para hacerlo con nosotros."],
+  multiplicar:["Multiplicar","Los avances se vuelven casos y referidos. Con el informe de la encuesta buscamos aliados grandes."]
 };
-const detail = document.getElementById('detail');
-document.querySelectorAll('.node').forEach(n => n.addEventListener('click', () => {
-  document.querySelectorAll('.node').forEach(x => x.classList.remove('on'));
-  n.classList.add('on');
+const nodes = document.querySelectorAll('.node'), detail = document.getElementById('detail');
+function pick(n){
+  nodes.forEach(x => { x.classList.toggle('on', x === n); x.setAttribute('aria-pressed', x === n); });
   const [t, d] = DETAIL[n.dataset.k];
   detail.innerHTML = `<b>${t}</b><span>${d}</span>`;
-}));
-document.querySelector('.node').classList.add('on');
-
-const COUNTRY_SOURCES = {
-  CO:"Comunidad Makers y 30x, iNNpulsa, Ruta N (Medellín), Colombia Tech Week",
-  PE:"StartUp Perú (ProInnóvate), UTEC Ventures, comunidades de founders en Lima",
-  MX:"500 Global, directorios y LinkedIn; buscar un aliado local",
-  CL:"Startup Chile, Platanus",
-  EC:"Por mapear: incubadoras universitarias y comunidades en Quito y Guayaquil",
-  PA:"Ciudad del Saber",
-  ES:"Lanzadera, Wayra, South Summit (Madrid); cuidado con el RGPD al prospectar",
-  AR:"Endeavor Argentina, NXTP Ventures, comunidades de founders en Buenos Aires"
-};
-
-// Conectividad: % de la población. Internet: DataReportal Digital 2025 (ene 2025).
-// LinkedIn e Instagram: NapoleonCat 2025 (meses distintos por país; Chile calculado sobre su población).
-const CONN = {
-  CO:{internet:77.3, linkedin:30.0, instagram:43.6},
-  PE:{internet:79.5, linkedin:31.8, instagram:31.7},
-  MX:{internet:83.3, linkedin:19.0, instagram:40.7},
-  CL:{internet:94.1, linkedin:46.5, instagram:71.0},
-  EC:{internet:83.7, linkedin:28.7, instagram:36.2},
-  PA:{internet:78.0, linkedin:32.3, instagram:58.6},
-  ES:{internet:96.5, linkedin:49.6, instagram:58.4},
-  AR:{internet:90.0, linkedin:33.2, instagram:67.2}
-};
-const CONN_W = {internet:.40, linkedin:.35, instagram:.25};
-const CONN_MAX = Object.fromEntries(Object.keys(CONN_W).map(k => [k, Math.max(...Object.values(CONN).map(c => c[k]))]));
-const connScore = code => Object.keys(CONN_W).reduce((acc, k) => acc + CONN_W[k] * 5 * CONN[code][k] / CONN_MAX[k], 0);
-
-const countries = {
-  criteria:[["Conectividad de la población",30],["Ecosistema B2B temprano",25],["Compradores corporativos",20],["Facilidad operativa",15],["Bajo costo de entrar",10]],
-  items:[
-    {code:"CO",name:"Colombia",s:[4,4,5,5]},
-    {code:"PE",name:"Perú",s:[3,4,5,4]},
-    {code:"MX",name:"México",s:[5,5,3,2]},
-    {code:"CL",name:"Chile",s:[4,4,3,3]},
-    {code:"EC",name:"Ecuador",s:[2,3,5,4]},
-    {code:"PA",name:"Panamá",s:[2,3,5,3]},
-    {code:"ES",name:"España",s:[5,5,2,2]},
-    {code:"AR",name:"Argentina",s:[4,3,3,3]}
-  ].map(it => ({...it, s:[connScore(it.code), ...it.s]}))
-};
-
-document.getElementById('connBody').innerHTML = countries.items
-  .map(it => ({it, c:CONN[it.code], sc:it.s[0]}))
-  .sort((a, b) => b.sc - a.sc)
-  .map(({it, c, sc}) => `<tr><td><span class="code" style="padding:3px 8px">${it.code}</span> ${it.name}</td><td>${c.internet.toFixed(1)} %</td><td>${c.linkedin.toFixed(1)} %</td><td>${c.instagram.toFixed(1)} %</td><td><b>${sc.toFixed(2)}</b></td></tr>`)
-  .join('');
-const sources = {
-  criteria:[["Ajuste al ICP",30],["Calidez / confianza",25],["Velocidad al primer piloto",20],["Volumen",15],["Bajo costo",10]],
-  items:[
-    {code:"RED",name:"Red propia (30x / Makers)",s:[4,5,5,2,5]},
-    {code:"ACE",name:"Aceleradoras y demo days",s:[5,3,3,3,4]},
-    {code:"AI",name:"Señales de intención (AI)",s:[4,1,4,4,3]},
-    {code:"COM",name:"Comunidades y eventos",s:[3,3,3,3,3]},
-    {code:"DAT",name:"Directorios y data",s:[3,1,3,5,3]},
-    {code:"IG",name:"Inbound (Instagram)",s:[2,3,1,5,4]}
-  ]
-};
-
-const ROW = 56;
-function widget(cfg, slidersEl, rankEl, opts = {}) {
-  const defaults = cfg.criteria.map(c => c[1]);
-  const w = [...defaults];
-  const rows = cfg.items.map(it => {
-    const el = document.createElement('div');
-    el.className = 'item' + (opts.onPick ? ' click' : '');
-    el.innerHTML = `<span class="pos"></span><span class="code">${it.code}</span><div><div class="name">${it.name}</div><div class="bar"><i></i></div></div><span class="score"></span>` + (opts.waves ? '<span class="wave"></span>' : '<span></span>');
-    if (opts.onPick) el.addEventListener('click', () => opts.onPick(it, rows));
-    rankEl.appendChild(el);
-    it.el = el;
-    return it;
-  });
-  rankEl.style.height = rows.length * ROW + 'px';
-
-  function draw() {
-    const total = w.reduce((a, b) => a + b, 0) || 1;
-    slidersEl.querySelectorAll('.pct').forEach((p, i) => p.textContent = Math.round(w[i] / total * 100) + ' %');
-    rows.forEach(it => it.score = it.s.reduce((acc, v, i) => acc + v * w[i], 0) / total);
-    [...rows].sort((a, b) => b.score - a.score).forEach((it, i) => {
-      it.rank = i;
-      it.el.style.transform = `translateY(${i * ROW}px)`;
-      it.el.querySelector('.pos').textContent = i + 1;
-      it.el.querySelector('.bar i').style.width = (it.score / 5 * 100) + '%';
-      it.el.querySelector('.score').textContent = it.score.toFixed(2);
-      if (opts.waves) {
-        const wv = it.score >= 4 ? 1 : it.score >= 3 ? 2 : 3;
-        it.wave = wv;
-        const b = it.el.querySelector('.wave');
-        b.textContent = 'Ola ' + wv; b.className = 'wave w' + wv;
-      }
-    });
-    if (opts.onDraw) opts.onDraw(rows);
-  }
-
-  slidersEl.innerHTML = cfg.criteria.map((c, i) =>
-    `<label><div class="row"><span>${c[0]}</span><b class="pct"></b></div><input type="range" min="0" max="50" step="5" value="${c[1]}" data-i="${i}"></label>`
-  ).join('') + '<button type="button">Restablecer pesos</button>';
-  slidersEl.querySelectorAll('input').forEach(inp => inp.addEventListener('input', e => { w[+e.target.dataset.i] = +e.target.value; draw(); }));
-  slidersEl.querySelector('button').addEventListener('click', () => {
-    defaults.forEach((d, i) => w[i] = d);
-    slidersEl.querySelectorAll('input').forEach((inp, i) => inp.value = defaults[i]);
-    draw();
-  });
-  draw();
-  return rows;
 }
-
-const srcBox = document.getElementById('cSrc');
-function pickCountry(it, rows) {
-  rows.forEach(r => r.el.classList.toggle('sel', r === it));
-  srcBox.innerHTML = `<h3>${it.name} <span>· ola ${it.wave} · por dónde empezar</span></h3><p style="margin:0;color:#c9d1de">${COUNTRY_SOURCES[it.code]}</p>`;
-}
-const cRows = widget(countries, document.getElementById('cSliders'), document.getElementById('cRank'), {
-  waves: true,
-  onPick: pickCountry,
-  onDraw: rows => {
-    const names = wv => rows.filter(r => r.wave === wv).sort((a, b) => a.rank - b.rank).map(r => r.name).join(', ') || 'Ningún país con estos pesos';
-    document.getElementById('w1names').textContent = names(1);
-    document.getElementById('w2names').textContent = names(2);
-    document.getElementById('w3names').textContent = names(3);
-    const sel = rows.find(r => r.el.classList.contains('sel'));
-    if (sel) pickCountry(sel, rows);
-  }
+nodes.forEach(n => {
+  n.addEventListener('click', () => pick(n));
+  n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(n); } });
 });
-pickCountry(cRows[0], cRows);
-widget(sources, document.getElementById('sSliders'), document.getElementById('sRank'));
+pick(nodes[0]);
 </script>
 </body>
 </html>
